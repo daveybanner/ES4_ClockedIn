@@ -6,28 +6,28 @@ import sys
 import select
 
 # Pin declarations
-diff_in = {Pin(3, Pin.IN), Pin(4, Pin.IN)}
+diff_in = [Pin(3, Pin.IN), Pin(4, Pin.IN)]
 FPGA_start = Pin(5, Pin.IN)
 beat_strt_out = Pin(6, Pin.OUT)
 
 # Global Variables
 MAX_SONGS = 4
-hard_songs = {}
-medium_songs = {}
-easy_songs = {}
+hard_songs = ["song0", "song0", "song0", "song0"]
+medium_songs = ["song0", "song0", "song0", "song0"]
+easy_songs = ["song0", "song0", "song0", "song0"]
 
 while True:
     # Wait for FPGA to trigger start condition
     while True:
-        if FPGA_start:
+        if FPGA_start.value():
             break
     
     # Randomly select song from selected difficulty
-    song_select = random.randint(0, 4)
+    song_select = random.randint(0, 3)
     selected_song = ""
-    if diff[1]:
+    if diff_in[1].value():
         selected_song = hard_songs[song_select]
-    elif diff[0]:
+    elif diff_in[0].value():
         selected_song = medium_songs[song_select]
     else:
         selected_song = easy_songs[song_select]
@@ -54,3 +54,4 @@ while True:
                 except ValueError:
                     print(json.dumps({"error": "invalid_json", "raw": line}))
                 
+
