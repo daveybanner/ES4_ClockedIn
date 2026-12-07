@@ -1,0 +1,29 @@
+module highscores (
+  input logic clk,
+  input logic save, // pulse at game over
+  input logic [19:0] new_score,
+  output logic [19:0] hs0, // highest score
+  output logic [19:0] hs1,
+  output logic [19:0] hs2
+);
+  // high scores are initially 0
+  initial begin
+    hs0 = 20'd0;
+    hs1 = 20'd0;
+    hs2 = 20'd0;
+  end
+ 
+  always_ff @(posedge clk)
+    // if game over, look at score and compare to high scores
+    if (save) begin
+      if (new_score > hs0) begin
+        hs2 <= hs1;
+        hs1 <= hs0;
+        hs0 <= new_score;
+      end else if (new_score > hs1) begin
+        hs2 <= hs1;
+        hs1 <= new_score;
+      end else if (new_score > hs2)
+        hs2 <= new_score;
+    end
+endmodule
