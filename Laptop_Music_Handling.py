@@ -30,7 +30,7 @@ BAUD = 115200
 SONG_DIR = Path("songs")
 AUDIO_EXTS = (".wav", ".mp3", ".ogg", ".flac")
 ACK_TIMEOUT_S = 2.0
-delays = {"song0": 5}
+delay = time.timedelta(seconds=5)
 
 def find_song_file(title):
     for ext in AUDIO_EXTS:
