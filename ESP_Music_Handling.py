@@ -53,5 +53,6 @@ while True:
                         break
                 except ValueError:
                     print(json.dumps({"error": "invalid_json", "raw": line}))
+                    print("test")
                 
 
