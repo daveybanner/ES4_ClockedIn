@@ -1,0 +1,11 @@
+
+set_io clk 20
+set_io pll_test 3
+set_io vsync 2
+set_io hsync 28
+set_io rgb[5] 21
+set_io rgb[4] 47
+set_io rgb[3] 36
+set_io rgb[2] 42
+set_io rgb[1] 38
+set_io rgb[0] 46
