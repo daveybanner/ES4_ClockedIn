@@ -1,3 +1,6 @@
+# Converts .png to .mem for use in FPGA
+# Format used for .mem: (6 bit color): IIRRGGBB where II used to indicate if the bit should be drawn or not (indicates transparency)
+# II code: 00 = draw 01 = don't draw
 from PIL import Image
 
 SRC = input("Input file name (ommit spaces): ")
