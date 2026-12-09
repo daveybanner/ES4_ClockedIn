@@ -1,11 +1,12 @@
 from PIL import Image
 
-SRC = input("Target file name (ommit spaces): ") + ".png"
-new_file_name = input("File name for the output (ommit spaces): ") + "_color.mem"
+SRC = input("Input file name (ommit spaces): ")
+new_filename = input("Output file name (ommit spaces): ") + ".mem"
 W, H = 32, 32
-THRESH = 60   # same threshold as before
+THRESH = 60
 
-# Flatten transparency onto white, keep the full-resolution copy
+HIDE = 0x40   # 01xxxxxx = don't display
+
 src = Image.open(SRC).convert("RGBA")
 bg = Image.new("RGBA", src.size, (255, 255, 255, 255))
 full = Image.alpha_composite(bg, src).convert("RGB")
@@ -17,20 +18,16 @@ def diff(p):
 def to2bit(v):
     return (v * 3 + 127) // 255
 
-# Mask: same method as before
 small = full.resize((W, H), Image.LANCZOS)
-mask = [[diff(small.getpixel((x, y))) > THRESH for x in range(W)] for y in range(H)]
-
-# Color: for each output pixel, average only the NON-background source pixels
-# in its block, so edge pixels don't get blended with the background color.
 sw, sh = full.size
-colors = []
+
+data = []
 for y in range(H):
-    row = []
     for x in range(W):
-        if not mask[y][x]:
-            row.append(0x00)
+        if diff(small.getpixel((x, y))) <= THRESH:
+            data.append(HIDE)                      # 01000000
             continue
+        # average only non-background source pixels in this block
         x0, x1 = x * sw // W, max((x + 1) * sw // W, x * sw // W + 1)
         y0, y1 = y * sh // H, max((y + 1) * sh // H, y * sh // H + 1)
         px = [full.getpixel((i, j)) for j in range(y0, y1) for i in range(x0, x1)]
@@ -38,20 +35,12 @@ for y in range(H):
         r = sum(p[0] for p in px) // len(px)
         g = sum(p[1] for p in px) // len(px)
         b = sum(p[2] for p in px) // len(px)
-        row.append((to2bit(r) << 4) | (to2bit(g) << 2) | to2bit(b))   # 00RRGGBB
-    colors.append(row)
+        data.append((to2bit(r) << 4) | (to2bit(g) << 2) | to2bit(b))   # 00RRGGBB
 
-# Bitmask: one binary row per line
-with open("arrow.mem", "w") as f:
-    for y in range(H):
-        f.write("".join("1" if m else "0" for m in mask[y]) + "\n")
-
-# Color map: one hex byte per pixel, row-major
-with open(new_file_name, "w") as f:
-    for row in colors:
-        for c in row:
-            f.write(f"{c:02X}\n")
+with open(new_filename, "w") as f:
+    for byte in data:
+        f.write(f"{byte:02X}\n")
 
 # ASCII preview
 for y in range(H):
-    print("".join("#" if m else "." for m in mask[y]))
+    print("".join("." if data[y * W + x] & HIDE else "#" for x in range(W)))
