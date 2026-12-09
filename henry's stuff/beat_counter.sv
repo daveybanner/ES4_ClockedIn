@@ -11,7 +11,7 @@ module beat_counter (
     case (bpm)
       2'b01: period = 26'd28_800_000;  // 100 BPM (01)
       2'b10: period = 26'd24_000_000;  // 120 BPM (10)
-      default: period = 26'd36_000_000;  // 80 BPM (00)
+      default: period = 26'd33_882_353;  // 80 BPM (00)
     endcase
   end
  
