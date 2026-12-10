@@ -10,3 +10,5 @@ set_io hsync 25
 set_io vsync 23
 
 set_io pll_test 4
+set_io notlocked 2
+set_io locked 9
