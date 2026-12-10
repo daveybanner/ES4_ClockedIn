@@ -15,7 +15,7 @@ module top (
     );
 
     assign pll_test = pix_clk;
-    assign notlocked = ~locked;
+    assign notlocked = ~locked; 
 
     // 640x480 @ 60Hz timing
     localparam H_VIS = 640, H_FP = 16, H_SYNC = 96, H_BP = 48, H_TOT = 800;
