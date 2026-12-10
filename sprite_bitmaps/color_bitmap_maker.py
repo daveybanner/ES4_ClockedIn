@@ -5,12 +5,21 @@ from PIL import Image
 
 SRC = input("Input file name (ommit spaces): ")
 new_filename = input("Output file name (ommit spaces): ") + ".mem"
-W, H = 32, 32
+
+#W, H = 32, 32
 THRESH = 60
+target_inches = 2.5
+PPI = 37
 
 HIDE = 0x40   # 01xxxxxx = don't display
 
 src = Image.open(SRC).convert("RGBA")
+
+W = round(target_inches * PPI)
+H = round(target_inches * PPI)
+
+print(f"Output size: {W} x {H} ({W * H} bytes)")
+
 bg = Image.new("RGBA", src.size, (255, 255, 255, 255))
 full = Image.alpha_composite(bg, src).convert("RGB")
 bgcol = full.getpixel((0, 0))

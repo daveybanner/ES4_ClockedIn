@@ -1,11 +1,11 @@
 module sprite_renderer(
-    input  wire        clk,
-    input  wire [9:0]  x, y,            // current VGA pixel
-    input  wire        video_active,
-    output reg  [1:0]  vga_r, vga_g, vga_b
+    input  wire clk,
+    input  wire [9:0] x, y, // current VGA pixel
+    input  wire video_active,
+    output reg  [1:0] vga_r, vga_g, vga_b
 );
-    localparam W = 32;
-    localparam H = 32;
+    localparam W = 92;
+    localparam H = 92;
 
     // ------------------------------------------------------------
     // Sprite positions (top-left corner)
@@ -47,10 +47,10 @@ module sprite_renderer(
     reg [7:0] mem3 [0:W*H-1];
 
     initial begin
-        $readmemh("down_arrow.mem", mem0);
-        $readmemh("left_arrow.mem", mem1);
-        $readmemh("right_arrow.mem", mem2);
-        $readmemh("up_arrow.mem", mem3);
+        $readmemh("down_arrow2.mem", mem0);
+        $readmemh("left_arrow2.mem", mem1);
+        $readmemh("right_arrow2.mem", mem2);
+        $readmemh("up_arrow2.mem", mem3);
     end
 
     // ------------------------------------------------------------
