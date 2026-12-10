@@ -1,0 +1,12 @@
+set_io vga_r[0] 37
+set_io vga_r[1] 31
+set_io vga_g[0] 35
+set_io vga_g[1] 32
+set_io vga_b[0] 27
+set_io vga_b[1] 26
+
+set_io clk 20
+set_io hsync 25
+set_io vsync 23
+
+set_io pll_test 4
