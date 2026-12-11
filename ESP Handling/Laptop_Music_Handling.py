@@ -27,13 +27,14 @@ import pygame
 import serial
 
 BAUD = 115200
-SONG_DIR = Path("songs")
-AUDIO_EXTS = (".wav", ".mp3", ".ogg", ".flac")
+SONG_DIR = Path("All Songs (MP3)")
+DIFFICULTY_FOLDERS = ("85 BPM final songs", "100 BPM final songs", "120 BPM final songs")
 ACK_TIMEOUT_S = 2.0
 
 def find_song_file(title):
-    for ext in AUDIO_EXTS:
-        path = SONG_DIR / f"{title}{ext}"
+    for folder in DIFFICULTY_FOLDERS:
+        path = SONG_DIR / folder / f"{title} FINAL.mp3"
+        print(path)
         if path.exists():
             return path
     return None
