@@ -10,9 +10,9 @@ module ESP_test (
     initial begin
         song_sel = 2'b00;
         start_playing = 1'b1;
-        start_game = 1'b0;
     end
 
-    assign diff_out = ~diff_in;
-    assign beat_started = start_game;
+    assign diff_out = diff_in;
+    assign start_game = beat_started;
+endmodule
 

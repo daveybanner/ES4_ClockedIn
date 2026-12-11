@@ -8,6 +8,6 @@ set_io song_sel[0] 34
 set_io song_sel[1] 37
 
 set_io start_playing 31
-set_io beat_started 35
+set_io beat_started 32
 set_io start_game 28
 
