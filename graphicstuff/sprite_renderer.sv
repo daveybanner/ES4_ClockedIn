@@ -1,19 +1,27 @@
 module sprite_renderer(
     input  wire clk,
-    input  wire [9:0] x, y, // current VGA pixel
+    input  wire [9:0] x, y,
     input  wire video_active,
+    input  wire [3:0] player,
+    input  wire [3:0] correct_arrow,
+    input  wire [1:0] bpm,
+    input  wire new_game, // 1-cycle pulse when a song starts
+    input  wire game_over,  // 1-cycle pulse when the song ends
+    output wire [19:0] score,
+    output wire [7:0]  combo,
+    output wire [19:0] hs0, hs1, hs2,
     output reg  [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
     localparam H = 92;
+    localparam N = 91;
 
-
-    // Sprite positions (top-left corner)
-
-    reg [9:0] x0 = 10'd50,  y0 = 10'd50;
-    reg [9:0] x1 = 10'd150, y1 = 10'd50;
-    reg [9:0] x2 = 10'd250, y2 = 10'd50;
-    reg [9:0] x3 = 10'd350, y3 = 10'd50;
+    // Top-left corner of each arrow
+    localparam [9:0] X_L = 10'd50;
+    localparam [9:0] X_D = 10'd150;
+    localparam [9:0] X_U = 10'd250;
+    localparam [9:0] X_R = 10'd350;
+    localparam [9:0] Y0  = 10'd50;
 
     // ------------------------------------------------------------
     // SPRITE 0 LOGIC: put whatever you want sprite 0 to do here
@@ -37,6 +45,32 @@ module sprite_renderer(
     // INTERACTION LOGIC: collisions between sprites, score, game
     // state, etc. (e.g. check d0 && d1 for overlap)
     // ------------------------------------------------------------
+
+    wire beat;
+    wire [25:0] period;
+    wire full, half, miss;
+
+    beat_counter bc (
+        .clk(clk), .bpm(bpm),
+        .beat(beat), .period(period)
+    );
+
+    hit_logic hl (
+        .clk(clk), .player(player), .correct_arrow(correct_arrow),
+        .beat(beat), .period(period),
+        .full(full), .half(half), .miss(miss)
+    );
+
+    score_counter sc (
+        .clk(clk), .new_game(new_game),
+        .full(full), .half(half), .miss(miss),
+        .score(score), .combo(combo)
+    );
+
+    highscores hst (
+        .clk(clk), .save(game_over), .new_score(score),
+        .hs0(hs0), .hs1(hs1), .hs2(hs2)
+    );
 
     // ------------------------------------------------------------
     // Sprite memories (IIRRGGBB, 1024 entries each, row-major)
