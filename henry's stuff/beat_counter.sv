@@ -6,6 +6,7 @@ module beat_counter (
 );
   logic [25:0] count;
   initial count = 26'd0;
+  initial beat = 1'b0;
  
   always_comb begin
     case (bpm)
@@ -14,14 +15,16 @@ module beat_counter (
       default: period = 26'd17_770_588;  //  85 BPM
     endcase
   end
- 
-  // beat is 1 when count reaches last cycle of the beat
-  assign beat = (count >= period - 26'd1);
 
   // if beat is high, this is last cycle of beat so count restarts for next beat
-  // else, count is added 
-  // so the beat is 1 for one clock cycle
-  always_ff @(posedge clk)
-    if (beat) count <= 26'd0;
-    else      count <= count + 26'd1;
+  // else, count is added so the beat is 1 for one clock cycle
+  always_ff @(posedge clk) begin
+    if (count >= period - 26'd1) begin
+      count <= 26'd0;
+      beat  <= 1'b1;
+    end else begin
+      count <= count + 26'd1;
+      beat  <= 1'b0;
+    end
+  end
 endmodule
