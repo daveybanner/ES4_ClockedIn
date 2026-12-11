@@ -46,7 +46,7 @@ module top (
         .score(score), .combo(combo)
     );
  
-    // game ends after 128 beats
+    // TODO: game ends after 128 beats, change it to be over once the song is over
     logic [6:0] beats_played = 7'd0;
     always_ff @(posedge clk)
         if (!start_game) beats_played <= 7'd0;
