@@ -27,14 +27,15 @@ import pygame
 import serial
 
 BAUD = 115200
-SONG_DIR = Path("songs")
-AUDIO_EXTS = (".wav", ".mp3", ".ogg", ".flac")
+CWD = Path.cwd()
+SONG_DIR = "All Songs (MP3)"
+DIFFICULTY_FOLDERS = ("85 BPM final songs", "100 BPM final songs", "120 BPM final songs")
 ACK_TIMEOUT_S = 2.0
-delay = time.timedelta(seconds=5)
 
 def find_song_file(title):
-    for ext in AUDIO_EXTS:
-        path = SONG_DIR / f"{title}{ext}"
+    for folder in DIFFICULTY_FOLDERS:
+        path = CWD / SONG_DIR / folder / f"{title} FINAL.mp3"
+        print(path)
         if path.exists():
             return path
     return None
@@ -99,20 +100,17 @@ def main():
                 if path is None:
                     print(f"No audio file found for '{title}' in {SONG_DIR}/")
                     # Still release the ESP32 so it doesn't hang waiting for us
-                    send_json(ser, {"action": "start", "value": False})
-                    wait_for_ack(ser)
+                    send_json(ser, {"state": "done"})
                     continue
 
                 # 2. Play the song, 3. then tell the ESP32 to start the beat
                 pygame.mixer.music.load(str(path))
                 pygame.mixer.music.play()
-                time.sleep(delays[title])
-                send_json(ser, {"action": "start", "value": True})
-                wait_for_ack(ser)
 
                 # 4. Let the song finish before listening for the next one
                 while pygame.mixer.music.get_busy():
                     time.sleep(0.1)
+                send_json(ser, {"state": "done"})
                 print("Song finished, waiting for next start...\n")
 
         except KeyboardInterrupt:
