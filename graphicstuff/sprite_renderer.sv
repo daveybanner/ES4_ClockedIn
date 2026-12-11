@@ -24,10 +24,34 @@ module sprite_renderer(
 
     // SPRITE 3 LOGIC: put whatever you want sprite 3 to do here
 
-    // ------------------------------------------------------------
-    // INTERACTION LOGIC: collisions between sprites, score, game
-    // state, etc. (e.g. check d0 && d1 for overlap)
-    // ------------------------------------------------------------
+
+    // INTERACTION LOGIC:
+    wire        beat;
+    wire [25:0] period;
+    wire        full, half, miss;
+
+    beat_counter bc (
+        .clk(clk), .bpm(bpm),
+        .beat(beat), .period(period)
+    );
+
+    hit_logic hl (
+        .clk(clk), .player(player), .correct_arrow(correct_arrow),
+        .beat(beat), .period(period),
+        .full(full), .half(half), .miss(miss)
+    );
+
+    // adds up points and combo
+    score_counter sc (
+        .clk(clk), .new_game(new_game),
+        .full(full), .half(half), .miss(miss),
+        .score(score), .combo(combo)
+    );
+
+    highscores hst (
+        .clk(clk), .save(game_over), .new_score(score),
+        .hs0(hs0), .hs1(hs1), .hs2(hs2)
+    );
 
     // Sprite memories (IIRRGGBB, 1024 entries each, row-major)
     logic [7:0] mem0 [0:W*H-1];
