@@ -12,14 +12,6 @@ module sprite_renderer(
     logic [9:0] x1 = 10'd223, y1 = 10'd50;
     logic [9:0] x2 = 10'd325, y2 = 10'd50;
     logic [9:0] x3 = 10'd427, y3 = 10'd50;
-    localparam N = 91;
-
-    // Sprite positions (top-left corner)
-
-    reg [9:0] x0 = 10'd50,  y0 = 10'd50;
-    reg [9:0] x1 = 10'd150, y1 = 10'd50;
-    reg [9:0] x2 = 10'd250, y2 = 10'd50;
-    reg [9:0] x3 = 10'd350, y3 = 10'd50;
 
     // SPRITE (Down Arrow) LOGIC
     // Update x0/y0 inside an always block, ideally once per frame.

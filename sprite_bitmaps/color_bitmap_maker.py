@@ -1,25 +1,19 @@
 # Converts .png to .mem for use in FPGA
-# Format used for .mem: (6 bit color): IIRRGGBB where II used to indicate if the bit should be drawn or not (indicates transparency)
-# II code: 00 = draw 01 = don't draw
+# Format used for .mem: 2-bit code per pixel
+#   00 = transparent, 01 = outline, 10 = fill
+# Colors are NOT stored; the FPGA picks them when drawing.
 from PIL import Image
 
 SRC = input("Input file name (ommit spaces): ")
 new_filename = input("Output file name (ommit spaces): ") + ".mem"
 
-#W, H = 32, 32
+W, H = 92, 92
 THRESH = 60
-target_inches = 2.5
-PPI = 37
+OUTLINE_THRESH = 150    # pixels darker than this (sum of R+G+B) count as outline
 
-HIDE = 0x40   # 01xxxxxx = don't display
+TRANSPARENT, OUTLINE, FILL = 0, 1, 2
 
 src = Image.open(SRC).convert("RGBA")
-
-W = round(target_inches * PPI)
-H = round(target_inches * PPI)
-
-print(f"Output size: {W} x {H} ({W * H} bytes)")
-
 bg = Image.new("RGBA", src.size, (255, 255, 255, 255))
 full = Image.alpha_composite(bg, src).convert("RGB")
 bgcol = full.getpixel((0, 0))
@@ -27,32 +21,50 @@ bgcol = full.getpixel((0, 0))
 def diff(p):
     return sum(abs(p[i] - bgcol[i]) for i in range(3))
 
-def to2bit(v):
-    return (v * 3 + 127) // 255
+def classify(p):
+    if diff(p) <= THRESH:
+        return TRANSPARENT
+    if sum(p) <= OUTLINE_THRESH:     # dark pixel = black outline
+        return OUTLINE
+    return FILL
+
+print(f"Output size: {W} x {H} ({W * H} entries)")
 
 small = full.resize((W, H), Image.LANCZOS)
-sw, sh = full.size
 
 data = []
 for y in range(H):
     for x in range(W):
-        if diff(small.getpixel((x, y))) <= THRESH:
-            data.append(HIDE)                      # 01000000
-            continue
-        # average only non-background source pixels in this block
-        x0, x1 = x * sw // W, max((x + 1) * sw // W, x * sw // W + 1)
-        y0, y1 = y * sh // H, max((y + 1) * sh // H, y * sh // H + 1)
-        px = [full.getpixel((i, j)) for j in range(y0, y1) for i in range(x0, x1)]
-        px = [p for p in px if diff(p) > THRESH] or [small.getpixel((x, y))]
-        r = sum(p[0] for p in px) // len(px)
-        g = sum(p[1] for p in px) // len(px)
-        b = sum(p[2] for p in px) // len(px)
-        data.append((to2bit(r) << 4) | (to2bit(g) << 2) | to2bit(b))   # 00RRGGBB
+        data.append(classify(small.getpixel((x, y))))
+
+# Flood-fill from the border: anything connected to the outside that is
+# not solid outline becomes transparent
+from collections import deque
+
+outside = set()
+q = deque()
+for i in range(W):
+    q.append((i, 0)); q.append((i, H - 1))
+for j in range(H):
+    q.append((0, j)); q.append((W - 1, j))
+
+while q:
+    x, y = q.popleft()
+    if (x, y) in outside or not (0 <= x < W and 0 <= y < H):
+        continue
+    if data[y * W + x] == OUTLINE:
+        continue                      # outline blocks the flood
+    outside.add((x, y))
+    q.extend([(x+1, y), (x-1, y), (x, y+1), (x, y-1)])
+
+for (x, y) in outside:
+    data[y * W + x] = TRANSPARENT
 
 with open(new_filename, "w") as f:
-    for byte in data:
-        f.write(f"{byte:02X}\n")
+    for code in data:
+        f.write(f"{code:X}\n")
 
-# ASCII preview
+# ASCII preview: . = transparent, # = outline, o = fill
+chars = {TRANSPARENT: ".", OUTLINE: "#", FILL: "o"}
 for y in range(H):
-    print("".join("." if data[y * W + x] & HIDE else "#" for x in range(W)))
+    print("".join(chars[data[y * W + x]] for x in range(W)))
