@@ -7,9 +7,9 @@ module sprite_renderer(
     localparam W = 92;
     localparam H = 92;
 
-    // ------------------------------------------------------------
+
     // Sprite positions (top-left corner)
-    // ------------------------------------------------------------
+
     reg [9:0] x0 = 10'd50,  y0 = 10'd50;
     reg [9:0] x1 = 10'd150, y1 = 10'd50;
     reg [9:0] x2 = 10'd250, y2 = 10'd50;
@@ -47,10 +47,10 @@ module sprite_renderer(
     reg [7:0] mem3 [0:W*H-1];
 
     initial begin
-        $readmemh("down_arrow2.mem", mem0);
-        $readmemh("left_arrow2.mem", mem1);
-        $readmemh("right_arrow2.mem", mem2);
-        $readmemh("up_arrow2.mem", mem3);
+        $readmemh("down_arrowFinal.mem", mem0);
+        $readmemh("left_arrowFinal.mem", mem1);
+        $readmemh("right_arrowFinal.mem", mem2);
+        $readmemh("up_arrowFinal.mem", mem3);
     end
 
     // ------------------------------------------------------------
