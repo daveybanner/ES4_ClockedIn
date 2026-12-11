@@ -1,8 +1,8 @@
 module sprite_renderer(
     input  wire clk,
-    input  wire [9:0] x, y, // current VGA pixel
+    input  wire [9:0] x, y,
     input  wire video_active,
-    output logic  [1:0] vga_r, vga_g, vga_b
+    output reg  [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
     localparam H = 92;
@@ -12,6 +12,14 @@ module sprite_renderer(
     logic [9:0] x1 = 10'd223, y1 = 10'd50;
     logic [9:0] x2 = 10'd325, y2 = 10'd50;
     logic [9:0] x3 = 10'd427, y3 = 10'd50;
+    localparam N = 91;
+
+    // Sprite positions (top-left corner)
+
+    reg [9:0] x0 = 10'd50,  y0 = 10'd50;
+    reg [9:0] x1 = 10'd150, y1 = 10'd50;
+    reg [9:0] x2 = 10'd250, y2 = 10'd50;
+    reg [9:0] x3 = 10'd350, y3 = 10'd50;
 
     // SPRITE (Down Arrow) LOGIC
     // Update x0/y0 inside an always block, ideally once per frame.
@@ -22,7 +30,34 @@ module sprite_renderer(
 
     // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
 
-    // INTERACTION LOGIC: score, game state, etc. (e.g. check d0 && d1 for overlap)
+
+    // INTERACTION LOGIC:
+    wire        beat;
+    wire [25:0] period;
+    wire        full, half, miss;
+
+    beat_counter bc (
+        .clk(clk), .bpm(bpm),
+        .beat(beat), .period(period)
+    );
+
+    hit_logic hl (
+        .clk(clk), .player(player), .correct_arrow(correct_arrow),
+        .beat(beat), .period(period),
+        .full(full), .half(half), .miss(miss)
+    );
+
+    // adds up points and combo
+    score_counter sc (
+        .clk(clk), .new_game(new_game),
+        .full(full), .half(half), .miss(miss),
+        .score(score), .combo(combo)
+    );
+
+    highscores hst (
+        .clk(clk), .save(game_over), .new_score(score),
+        .hs0(hs0), .hs1(hs1), .hs2(hs2)
+    );
 
     // Sprite memories (IIRRGGBB, 8464 entries each, row-major)
     logic [7:0] mem0 [0:W*H-1];

@@ -9,9 +9,9 @@ module beat_counter (
  
   always_comb begin
     case (bpm)
-      2'b01: period = 26'd28_800_000;  // 100 BPM (01)
-      2'b10: period = 26'd24_000_000;  // 120 BPM (10)
-      default: period = 26'd33_882_353;  // 80 BPM (00)
+      2'b01:   period = 26'd15_105_000;  // 100 BPM
+      2'b10:   period = 26'd12_587_500;  // 120 BPM
+      default: period = 26'd17_770_588;  //  85 BPM
     endcase
   end
  
