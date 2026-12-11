@@ -14,22 +14,6 @@ module sprite_renderer(
     logic [9:0] x3 = 10'd427, y3 = 10'd50;
     localparam N = 91;
 
-    // Sprite positions (top-left corner)
-
-    reg [9:0] x0 = 10'd50,  y0 = 10'd50;
-    reg [9:0] x1 = 10'd150, y1 = 10'd50;
-    reg [9:0] x2 = 10'd250, y2 = 10'd50;
-    reg [9:0] x3 = 10'd350, y3 = 10'd50;
-
-    // SPRITE (Down Arrow) LOGIC
-    // Update x0/y0 inside an always block, ideally once per frame.
-    
-    // SPRITE (Left Arrow) LOGIC
-
-    // SPRITE 2 (Right Arrow): put whatever you want sprite 2 to do here
-
-    // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
-
 
     // INTERACTION LOGIC:
     wire        beat;
@@ -72,6 +56,15 @@ module sprite_renderer(
         $readmemh("right_outline.mem", mem3);
     end
 
+    // SPRITE (Down Arrow) LOGIC
+    // Update x0/y0 inside an always block, ideally once per frame.
+
+
+    // SPRITE (Left Arrow) LOGIC
+
+    // SPRITE 2 (Right Arrow): put whatever you want sprite 2 to do here
+
+    // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
 
     // Position of the current pixel relative to each sprite
     wire [9:0] rx0 = x - x0[9:0];  wire [9:0] ry0 = y - y0[9:0];
