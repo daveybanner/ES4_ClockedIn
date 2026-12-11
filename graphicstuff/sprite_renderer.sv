@@ -7,49 +7,53 @@ module sprite_renderer(
     localparam W = 92;
     localparam H = 92;
 
-
     // Sprite positions (top-left corner)
-    logic [9:0] x0 = 10'd50,  y0 = 10'd50;
-    logic [9:0] x1 = 10'd150, y1 = 10'd50;
-    logic [9:0] x2 = 10'd250, y2 = 10'd50;
-    logic [9:0] x3 = 10'd350, y3 = 10'd50;
+    logic [9:0] x0 = 10'd121,  y0 = 10'd50;
+    logic [9:0] x1 = 10'd223, y1 = 10'd50;
+    logic [9:0] x2 = 10'd325, y2 = 10'd50;
+    logic [9:0] x3 = 10'd427, y3 = 10'd50;
 
-    // SPRITE 0 LOGIC
+    // SPRITE (Down Arrow) LOGIC
     // Update x0/y0 inside an always block, ideally once per frame.
     
-    // SPRITE 1 LOGIC
+    // SPRITE (Left Arrow) LOGIC
 
-    // SPRITE 2 LOGIC: put whatever you want sprite 2 to do here
+    // SPRITE 2 (Right Arrow): put whatever you want sprite 2 to do here
 
-    // SPRITE 3 LOGIC: put whatever you want sprite 3 to do here
+    // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
 
     // INTERACTION LOGIC: score, game state, etc. (e.g. check d0 && d1 for overlap)
 
-    // Sprite memories (IIRRGGBB, 1024 entries each, row-major)
+    // Sprite memories (IIRRGGBB, 8464 entries each, row-major)
     logic [7:0] mem0 [0:W*H-1];
     logic [7:0] mem1 [0:W*H-1];
     logic [7:0] mem2 [0:W*H-1];
     logic [7:0] mem3 [0:W*H-1];
 
     initial begin
-        $readmemh("down_arrowFinal.mem", mem0);
-        $readmemh("left_arrowFinal.mem", mem1);
-        $readmemh("right_arrowFinal.mem", mem2);
-        $readmemh("up_arrowFinal.mem", mem3);
+        $readmemh("left_outline.mem", mem0);
+        $readmemh("down_outline.mem", mem1);
+        $readmemh("up_outline.mem", mem2);
+        $readmemh("right_outline.mem", mem3);
     end
 
 
     // Position of the current pixel relative to each sprite
-    wire [4:0] rx0 = x - x0[4:0];  wire [4:0] ry0 = y - y0[4:0];
-    wire [4:0] rx1 = x - x1[4:0];  wire [4:0] ry1 = y - y1[4:0];
-    wire [4:0] rx2 = x - x2[4:0];  wire [4:0] ry2 = y - y2[4:0];
-    wire [4:0] rx3 = x - x3[4:0];  wire [4:0] ry3 = y - y3[4:0];
+    wire [9:0] rx0 = x - x0[9:0];  wire [9:0] ry0 = y - y0[9:0];
+    wire [9:0] rx1 = x - x1[9:0];  wire [9:0] ry1 = y - y1[9:0];
+    wire [9:0] rx2 = x - x2[9:0];  wire [9:0] ry2 = y - y2[9:0];
+    wire [9:0] rx3 = x - x3[9:0];  wire [9:0] ry3 = y - y3[9:0];
 
     wire in0 = (x >= x0) && (x < x0 + W) && (y >= y0) && (y < y0 + H);
     wire in1 = (x >= x1) && (x < x1 + W) && (y >= y1) && (y < y1 + H);
     wire in2 = (x >= x2) && (x < x2 + W) && (y >= y2) && (y < y2 + H);
     wire in3 = (x >= x3) && (x < x3 + W) && (y >= y3) && (y < y3 + H);
 
+    // Memory address = row * W + column (forced to 0 outside the sprite)
+    wire [13:0] addr0 = in0 ? (ry0 * W + rx0) : 14'd0;
+    wire [13:0] addr1 = in1 ? (ry1 * W + rx1) : 14'd0;
+    wire [13:0] addr2 = in2 ? (ry2 * W + rx2) : 14'd0;
+    wire [13:0] addr3 = in3 ? (ry3 * W + rx3) : 14'd0;
 
     // Synchronous reads (infers block RAM) + matching 1-cycle delays
     logic [7:0] data0, data1, data2, data3;
@@ -57,10 +61,10 @@ module sprite_renderer(
     logic       video_active_d;
 
     always @(posedge clk) begin
-        data0 <= mem0[{ry0, rx0}];
-        data1 <= mem1[{ry1, rx1}];
-        data2 <= mem2[{ry2, rx2}];
-        data3 <= mem3[{ry3, rx3}];
+        data0 <= mem0[addr0];
+        data1 <= mem1[addr1];
+        data2 <= mem2[addr2];
+        data3 <= mem3[addr3];
 
         in0_d <= in0;
         in1_d <= in1;
@@ -77,15 +81,7 @@ module sprite_renderer(
     wire d3 = in3_d && (data3[7:6] == 2'b00);
 
 
-    wire [1:0] r0 = {data0[5:4], data0[5:4]};
-    wire [1:0] g0 = {data0[3:2], data0[3:2]};
-    wire [1:0] b0 = {data0[1:0], data0[1:0]};
 
-    wire [1:0] r1 = {data1[5:4], data1[5:4]};
-    wire [1:0] g1 = {data1[3:2], data1[3:2]};
-    wire [1:0] b1 = {data1[1:0], data1[1:0]};
-
-/*
     // ------------------------------------------------------------
     // Priority mux: sprite 0 is on top, sprite 3 is at the bottom
     // (reorder the branches to change which sprite draws over which)
@@ -93,16 +89,17 @@ module sprite_renderer(
     always @* begin
         if (!video_active_d) begin
             vga_r = 2'b00; vga_g = 2'b00; vga_b = 2'b00;
-        // To hide a sprite conditionally, change e.g. (d0) to (d0 && sprite0_enable)
         end else if (d0) begin
-            vga_r = r0; vga_g = g0; vga_b = b0;
+            vga_r = data0[5:4]; vga_g = data0[3:2]; vga_b = data0[1:0];
         end else if (d1) begin
-            vga_r = r1; vga_g = g1; vga_b = b1;
-
+            vga_r = data1[5:4]; vga_g = data1[3:2]; vga_b = data1[1:0];
+        end else if (d2) begin
+            vga_r = data2[5:4]; vga_g = data2[3:2]; vga_b = data2[1:0];
+        end else if (d3) begin
+            vga_r = data3[5:4]; vga_g = data3[3:2]; vga_b = data3[1:0];
         end else begin
-            // background: change color or add a background image here
             vga_r = 2'b00; vga_g = 2'b00; vga_b = 2'b00;
         end
     end
-*/
+
 endmodule
