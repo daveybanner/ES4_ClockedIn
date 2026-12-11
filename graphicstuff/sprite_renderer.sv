@@ -2,49 +2,34 @@ module sprite_renderer(
     input  wire clk,
     input  wire [9:0] x, y, // current VGA pixel
     input  wire video_active,
-    output reg  [1:0] vga_r, vga_g, vga_b
+    output logic  [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
     localparam H = 92;
 
 
     // Sprite positions (top-left corner)
+    logic [9:0] x0 = 10'd50,  y0 = 10'd50;
+    logic [9:0] x1 = 10'd150, y1 = 10'd50;
+    logic [9:0] x2 = 10'd250, y2 = 10'd50;
+    logic [9:0] x3 = 10'd350, y3 = 10'd50;
 
-    reg [9:0] x0 = 10'd50,  y0 = 10'd50;
-    reg [9:0] x1 = 10'd150, y1 = 10'd50;
-    reg [9:0] x2 = 10'd250, y2 = 10'd50;
-    reg [9:0] x3 = 10'd350, y3 = 10'd50;
-
-    // ------------------------------------------------------------
-    // SPRITE 0 LOGIC: put whatever you want sprite 0 to do here
-    // (movement, button control, animation, enable/disable, etc.)
+    // SPRITE 0 LOGIC
     // Update x0/y0 inside an always block, ideally once per frame.
-    // ------------------------------------------------------------
+    
+    // SPRITE 1 LOGIC
 
-    // ------------------------------------------------------------
-    // SPRITE 1 LOGIC: put whatever you want sprite 1 to do here
-    // ------------------------------------------------------------
-
-    // ------------------------------------------------------------
     // SPRITE 2 LOGIC: put whatever you want sprite 2 to do here
-    // ------------------------------------------------------------
 
-    // ------------------------------------------------------------
     // SPRITE 3 LOGIC: put whatever you want sprite 3 to do here
-    // ------------------------------------------------------------
 
-    // ------------------------------------------------------------
-    // INTERACTION LOGIC: collisions between sprites, score, game
-    // state, etc. (e.g. check d0 && d1 for overlap)
-    // ------------------------------------------------------------
+    // INTERACTION LOGIC: score, game state, etc. (e.g. check d0 && d1 for overlap)
 
-    // ------------------------------------------------------------
     // Sprite memories (IIRRGGBB, 1024 entries each, row-major)
-    // ------------------------------------------------------------
-    reg [7:0] mem0 [0:W*H-1];
-    reg [7:0] mem1 [0:W*H-1];
-    reg [7:0] mem2 [0:W*H-1];
-    reg [7:0] mem3 [0:W*H-1];
+    logic [7:0] mem0 [0:W*H-1];
+    logic [7:0] mem1 [0:W*H-1];
+    logic [7:0] mem2 [0:W*H-1];
+    logic [7:0] mem3 [0:W*H-1];
 
     initial begin
         $readmemh("down_arrowFinal.mem", mem0);
@@ -53,9 +38,8 @@ module sprite_renderer(
         $readmemh("up_arrowFinal.mem", mem3);
     end
 
-    // ------------------------------------------------------------
+
     // Position of the current pixel relative to each sprite
-    // ------------------------------------------------------------
     wire [4:0] rx0 = x - x0[4:0];  wire [4:0] ry0 = y - y0[4:0];
     wire [4:0] rx1 = x - x1[4:0];  wire [4:0] ry1 = y - y1[4:0];
     wire [4:0] rx2 = x - x2[4:0];  wire [4:0] ry2 = y - y2[4:0];
@@ -66,12 +50,11 @@ module sprite_renderer(
     wire in2 = (x >= x2) && (x < x2 + W) && (y >= y2) && (y < y2 + H);
     wire in3 = (x >= x3) && (x < x3 + W) && (y >= y3) && (y < y3 + H);
 
-    // ------------------------------------------------------------
+
     // Synchronous reads (infers block RAM) + matching 1-cycle delays
-    // ------------------------------------------------------------
-    reg [7:0] data0, data1, data2, data3;
-    reg       in0_d, in1_d, in2_d, in3_d;
-    reg       video_active_d;
+    logic [7:0] data0, data1, data2, data3;
+    logic       in0_d, in1_d, in2_d, in3_d;
+    logic       video_active_d;
 
     always @(posedge clk) begin
         data0 <= mem0[{ry0, rx0}];
@@ -102,6 +85,7 @@ module sprite_renderer(
     wire [1:0] g1 = {data1[3:2], data1[3:2]};
     wire [1:0] b1 = {data1[1:0], data1[1:0]};
 
+/*
     // ------------------------------------------------------------
     // Priority mux: sprite 0 is on top, sprite 3 is at the bottom
     // (reorder the branches to change which sprite draws over which)
@@ -120,4 +104,5 @@ module sprite_renderer(
             vga_r = 2'b00; vga_g = 2'b00; vga_b = 2'b00;
         end
     end
+*/
 endmodule
