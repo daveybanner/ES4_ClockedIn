@@ -1,52 +1,66 @@
 module top (
-    input  wire       clk,            // raw board clock (goes to the PLL only)
-    output wire [1:0] vga_r, vga_g, vga_b,
-    output reg        hsync, vsync,
-    output logic pll_test,
-    output logic locked,
-    output logic notlocked
+    input  wire clk,
+    output logic [1:0] vga_r, vga_g, vga_b,
+    output logic hsync, vsync,
+    output logic pll_test
 );
     logic pix_clk;
 
     mypll pll_inst (
         .clock_in  (clk),
         .clock_out (pix_clk),
-        .locked    (locked)
+        .locked    ()
     );
 
     assign pll_test = pix_clk;
-    assign notlocked = ~locked; 
 
-    // 640x480 @ 60Hz timing
-    localparam H_VIS = 640, H_FP = 16, H_SYNC = 96, H_BP = 48, H_TOT = 800;
-    localparam V_VIS = 480, V_FP = 10, V_SYNC = 2,  V_BP = 33, V_TOT = 525;
+    logic [1:0] r, g, b;
+    logic hs_raw, vs_raw;
+    logic [3:0] hs_pipe, vs_pipe;
 
-    reg [9:0] hcnt = 0, vcnt = 0;
-
-    always @(posedge pix_clk) begin
-        if (!locked) begin
-            hcnt <= 0;
-            vcnt <= 0;
-        end else if (hcnt == H_TOT - 1) begin
-            hcnt <= 0;
-            vcnt <= (vcnt == V_TOT - 1) ? 10'd0 : vcnt + 1'b1;
-        end else begin
-            hcnt <= hcnt + 1'b1;
-        end
+    always_ff @(posedge pix_clk) begin
+        vga_r <= r;  vga_g <= g;  vga_b <= b;
+        hs_pipe <= {hs_pipe[2:0], hs_raw};
+        vs_pipe <= {vs_pipe[2:0], vs_raw};
     end
 
-    wire active = (hcnt < H_VIS) && (vcnt < V_VIS);
+    assign hsync = hs_pipe[3];
+    assign vsync = vs_pipe[3];
 
-    // delay sync 1 cycle to match sprite_renderer's output delay
-    always @(posedge pix_clk) begin
-        hsync <= ~((hcnt >= H_VIS + H_FP) && (hcnt < H_VIS + H_FP + H_SYNC));
-        vsync <= ~((vcnt >= V_VIS + V_FP) && (vcnt < V_VIS + V_FP + V_SYNC));
-    end
-
-    sprite_renderer sprites (
-        .clk(pix_clk),                // <-- was clk
-        .x(hcnt), .y(vcnt),
-        .video_active(active),
-        .vga_r(vga_r), .vga_g(vga_g), .vga_b(vga_b)
+    logic [9:0] row, col;
+   
+    vga vga_inst(
+        .clk (pix_clk),
+        .col (col),
+        .row (row),
+        .hsync (hs_raw),
+        .vsync (vs_raw)
     );
+
+    //assign vga_r = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
+    //assign vga_g = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
+    //assign vga_b = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
+
+    // Visible area of a 640x480 frame
+    logic active;
+    assign active = (col < 10'd640) && (row < 10'd480);
+
+    logic [3:0] move_en;
+    logic [9:0] my0, my1, my2, my3;
+    assign move_en = 4'b1111;
+    assign my0 = 10'd200;
+    assign my1 = 10'd200;
+    assign my2 = 10'd200;
+    assign my3 = 10'd200;
+
+
+    spriterend spriterend (
+        .clk(pix_clk),
+        .x(col), .y(row),
+        .video_active(active),
+        .move_en(move_en),
+        .my0(my0), .my1(my1), .my2(my2), .my3(my3),
+        .vga_r(r), .vga_g(g), .vga_b(b)
+    );
+
 endmodule

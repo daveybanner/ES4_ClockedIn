@@ -62,7 +62,7 @@ for (x, y) in outside:
 
 with open(new_filename, "w") as f:
     for code in data:
-        f.write(f"{code:X}\n")
+        f.write(f"{code:02b}\n")
 
 # ASCII preview: . = transparent, # = outline, o = fill
 chars = {TRANSPARENT: ".", OUTLINE: "#", FILL: "o"}

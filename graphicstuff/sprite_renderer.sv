@@ -8,7 +8,7 @@ module sprite_renderer(
     localparam H = 92;
 
     // Sprite positions (top-left corner)
-    logic [9:0] x0 = 10'd121,  y0 = 10'd50;
+    logic [9:0] x0 = 10'd121, y0 = 10'd50;
     logic [9:0] x1 = 10'd223, y1 = 10'd50;
     logic [9:0] x2 = 10'd325, y2 = 10'd50;
     logic [9:0] x3 = 10'd427, y3 = 10'd50;
