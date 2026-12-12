@@ -45,8 +45,8 @@ module menu_logic (
             end
 
             SONG_SELECT: begin
-                if (right_p && difficulty != 3) song  <= song + 1;
-                if (left_p && difficulty != 0)  song  <= song - 1;
+                if (right_p && song != 3) song  <= song + 1;
+                if (left_p && song != 0)  song  <= song - 1;
                 if (up_p) state <= PLAYING;
             end
 

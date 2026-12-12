@@ -5,7 +5,7 @@
 module random_gen (
     input  logic       clk,
     input  logic       start,
-    input  logic       diff,
+    input  logic       diff, //Enables skiping repeat chances
     output logic [3:0] arrows,
     output logic       skip = 1'b0
 );
