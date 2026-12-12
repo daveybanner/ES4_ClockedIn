@@ -1,9 +1,3 @@
-Game
- · SV
-// game.sv
-// All the game logic. Takes the clock and the 4 arrow buttons, and outputs
-// everything the screen renderer needs.
- 
 module game (
     input  logic        clk,
     input  logic [3:0]  player, // 1000 left, 0100 up, 0010 down, 0001 right

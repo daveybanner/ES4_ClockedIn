@@ -1,0 +1,16 @@
+set_io btn_left 28
+set_io btn_up 38
+set_io btn_down 42
+set_io btn_right 36
+ 
+set_io led_state[1] 2 //red
+set_io led_state[0] 46
+set_io led_difficulty[1] 47 //green
+set_io led_difficulty[0] 45
+set_io led_song[1] 48 // blue
+set_io led_song[0] 3
+
+set_io led_arrow[3] 43
+set_io led_arrow[2] 34
+set_io led_arrow[1] 37
+set_io led_arrow[0] 31
