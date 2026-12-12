@@ -12,7 +12,7 @@ module spriterend(
 
     // Column x positions (same for stationary and moving arrows)
     localparam [9:0] CX0 = 10'd121, CX1 = 10'd223, CX2 = 10'd325, CX3 = 10'd427;
-    localparam [9:0] SY  = 10'd50;           // y of the stationary outline row
+    localparam [9:0] SY  = 10'd20;           // y of the stationary outline row
 
     // Direction per column: 0=up 1=down 2=left 3=right
     localparam [1:0] DIR0 = 2'd2;  // left

@@ -37,29 +37,20 @@ module top (
         .vsync (vs_raw)
     );
 
-    //assign vga_r = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
-    //assign vga_g = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
-    //assign vga_b = (col < 10'd640 && row < 10'd480) ? 2'b11 : 2'b00;
-
     // Visible area of a 640x480 frame
     logic active;
     assign active = (col < 10'd640) && (row < 10'd480);
 
-    logic [3:0] move_en;
-    logic [9:0] my0, my1, my2, my3;
-    assign move_en = 4'b1111;
-    assign my0 = 10'd200;
-    assign my1 = 10'd200;
-    assign my2 = 10'd200;
-    assign my3 = 10'd200;
+        // ---------- fixed screen for tuning ----------
+    logic [1:0] screen = 2'd3;   // 0=start 1=easy 2=medium 3=hard
+    logic [1:0] cursor = 2'd0;   // 0..2
 
-
-    spriterend spriterend (
+    screen_renderer screens (
         .clk(pix_clk),
         .x(col), .y(row),
         .video_active(active),
-        .move_en(move_en),
-        .my0(my0), .my1(my1), .my2(my2), .my3(my3),
+        .screen(screen),
+        .cursor(cursor),
         .vga_r(r), .vga_g(g), .vga_b(b)
     );
 
