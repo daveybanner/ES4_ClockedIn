@@ -1,0 +1,1665 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.63+173 (git sha1 66306a8ca-dirty, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+
+-- Running command `read -define SYNTHESIZE' --
+
+-- Parsing `mypll.sv' using frontend ` -sv' --
+
+1. Executing Verilog-2005 frontend: mypll.sv
+Parsing SystemVerilog input from `mypll.sv' to AST representation.
+Storing AST representation for module `$abstract\mypll'.
+Successfully finished Verilog frontend.
+
+-- Parsing `pattern_gen.sv' using frontend ` -sv' --
+
+2. Executing Verilog-2005 frontend: pattern_gen.sv
+Parsing SystemVerilog input from `pattern_gen.sv' to AST representation.
+Storing AST representation for module `$abstract\pattern_gen'.
+Successfully finished Verilog frontend.
+
+-- Parsing `sprite_renderer.sv' using frontend ` -sv' --
+
+3. Executing Verilog-2005 frontend: sprite_renderer.sv
+Parsing SystemVerilog input from `sprite_renderer.sv' to AST representation.
+Storing AST representation for module `$abstract\sprite_renderer'.
+Successfully finished Verilog frontend.
+
+-- Parsing `spriterend.sv' using frontend ` -sv' --
+
+4. Executing Verilog-2005 frontend: spriterend.sv
+Parsing SystemVerilog input from `spriterend.sv' to AST representation.
+Storing AST representation for module `$abstract\spriterend'.
+Successfully finished Verilog frontend.
+
+-- Parsing `top.sv' using frontend ` -sv' --
+
+5. Executing Verilog-2005 frontend: top.sv
+Parsing SystemVerilog input from `top.sv' to AST representation.
+Storing AST representation for module `$abstract\top'.
+Successfully finished Verilog frontend.
+
+-- Parsing `vga.sv' using frontend ` -sv' --
+
+6. Executing Verilog-2005 frontend: vga.sv
+Parsing SystemVerilog input from `vga.sv' to AST representation.
+Storing AST representation for module `$abstract\vga'.
+Successfully finished Verilog frontend.
+
+-- Running command `synth_ice40 -noabc9 -noabc -top top -json _build/default/hardware.json' --
+
+7. Executing SYNTH_ICE40 pass.
+
+7.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+7.2. Executing HIERARCHY pass (managing design hierarchy).
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\top'.
+Generating RTLIL representation for module `\top'.
+
+7.3.1. Analyzing design hierarchy..
+Top module:  \top
+
+7.3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\spriterend'.
+Generating RTLIL representation for module `\spriterend'.
+
+7.3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\vga'.
+Generating RTLIL representation for module `\vga'.
+
+7.3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\mypll'.
+Generating RTLIL representation for module `\mypll'.
+
+7.3.5. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \spriterend
+Used module:     \vga
+Used module:     \mypll
+
+7.3.6. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \spriterend
+Used module:     \vga
+Used module:     \mypll
+Removing unused module `$abstract\vga'.
+Removing unused module `$abstract\top'.
+Removing unused module `$abstract\spriterend'.
+Removing unused module `$abstract\sprite_renderer'.
+Removing unused module `$abstract\pattern_gen'.
+Removing unused module `$abstract\mypll'.
+Removed 6 unused modules.
+
+7.4. Executing PROC pass (convert processes to netlists).
+
+7.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `spriterend.$proc$spriterend.sv:32$505'.
+Cleaned up 0 empty switches.
+
+7.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$vga.sv:15$506 in module vga.
+Marked 1 switch rules as full_case in process $proc$spriterend.sv:91$491 in module spriterend.
+Marked 1 switch rules as full_case in process $proc$spriterend.sv:90$477 in module spriterend.
+Marked 4 switch rules as full_case in process $proc$spriterend.sv:111$467 in module spriterend.
+Marked 4 switch rules as full_case in process $proc$spriterend.sv:67$449 in module spriterend.
+Marked 4 switch rules as full_case in process $proc$spriterend.sv:48$407 in module spriterend.
+Removed a total of 0 dead cases.
+
+7.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 31 assignments to connections.
+
+7.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\vga.$proc$vga.sv:9$519'.
+  Set init value: \row = 10'0000000000
+  Set init value: \col = 10'0000000000
+
+7.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+7.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vga.$proc$vga.sv:9$519'.
+Creating decoders for process `\vga.$proc$vga.sv:15$506'.
+     1/2: $0\col[9:0]
+     2/2: $0\row[9:0]
+Creating decoders for process `\spriterend.$proc$spriterend.sv:91$491'.
+     1/2: $1\rot_addr$func$spriterend.sv:91$387.sy[6:0]$500
+     2/2: $1\rot_addr$func$spriterend.sv:91$387.sx[6:0]$499
+Creating decoders for process `\spriterend.$proc$spriterend.sv:90$477'.
+     1/2: $1\rot_addr$func$spriterend.sv:90$386.sy[6:0]$486
+     2/2: $1\rot_addr$func$spriterend.sv:90$386.sx[6:0]$485
+Creating decoders for process `\spriterend.$proc$spriterend.sv:111$467'.
+     1/4: $4\rgb[5:0]
+     2/4: $3\rgb[5:0]
+     3/4: $2\rgb[5:0]
+     4/4: $1\rgb[5:0]
+Creating decoders for process `\spriterend.$proc$spriterend.sv:98$460'.
+Creating decoders for process `\spriterend.$proc$spriterend.sv:67$449'.
+     1/16: $4\m_ry[9:0]
+     2/16: $4\m_rx[9:0]
+     3/16: $4\m_dir[1:0]
+     4/16: $4\m_act[0:0]
+     5/16: $3\m_ry[9:0]
+     6/16: $3\m_rx[9:0]
+     7/16: $3\m_dir[1:0]
+     8/16: $3\m_act[0:0]
+     9/16: $2\m_ry[9:0]
+    10/16: $2\m_rx[9:0]
+    11/16: $2\m_dir[1:0]
+    12/16: $2\m_act[0:0]
+    13/16: $1\m_ry[9:0]
+    14/16: $1\m_rx[9:0]
+    15/16: $1\m_dir[1:0]
+    16/16: $1\m_act[0:0]
+Creating decoders for process `\spriterend.$proc$spriterend.sv:48$407'.
+     1/16: $4\s_rx[9:0]
+     2/16: $4\s_dir[1:0]
+     3/16: $4\s_ry[9:0]
+     4/16: $4\s_act[0:0]
+     5/16: $3\s_rx[9:0]
+     6/16: $3\s_dir[1:0]
+     7/16: $3\s_ry[9:0]
+     8/16: $3\s_act[0:0]
+     9/16: $2\s_rx[9:0]
+    10/16: $2\s_dir[1:0]
+    11/16: $2\s_ry[9:0]
+    12/16: $2\s_act[0:0]
+    13/16: $1\s_rx[9:0]
+    14/16: $1\s_dir[1:0]
+    15/16: $1\s_ry[9:0]
+    16/16: $1\s_act[0:0]
+
+7.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$385.$result' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.$result' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.dir' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.rx' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.ry' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.sx' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:91$387.sy' from process `\spriterend.$proc$spriterend.sv:91$491'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$384.$result' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.$result' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.dir' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.rx' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.ry' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.sx' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rot_addr$func$spriterend.sv:90$386.sy' from process `\spriterend.$proc$spriterend.sv:90$477'.
+No latch inferred for signal `\spriterend.\rgb' from process `\spriterend.$proc$spriterend.sv:111$467'.
+No latch inferred for signal `\spriterend.\m_act' from process `\spriterend.$proc$spriterend.sv:67$449'.
+No latch inferred for signal `\spriterend.\m_dir' from process `\spriterend.$proc$spriterend.sv:67$449'.
+No latch inferred for signal `\spriterend.\m_rx' from process `\spriterend.$proc$spriterend.sv:67$449'.
+No latch inferred for signal `\spriterend.\m_ry' from process `\spriterend.$proc$spriterend.sv:67$449'.
+No latch inferred for signal `\spriterend.\s_act' from process `\spriterend.$proc$spriterend.sv:48$407'.
+No latch inferred for signal `\spriterend.\s_dir' from process `\spriterend.$proc$spriterend.sv:48$407'.
+No latch inferred for signal `\spriterend.\s_rx' from process `\spriterend.$proc$spriterend.sv:48$407'.
+No latch inferred for signal `\spriterend.\s_ry' from process `\spriterend.$proc$spriterend.sv:48$407'.
+
+7.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vga.\row' using process `\vga.$proc$vga.sv:15$506'.
+  created $dff cell `$procdff$819' with positive edge clock.
+Creating register for signal `\vga.\col' using process `\vga.$proc$vga.sv:15$506'.
+  created $dff cell `$procdff$820' with positive edge clock.
+Creating register for signal `\spriterend.\codeS' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$821' with positive edge clock.
+Creating register for signal `\spriterend.\codeM' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$822' with positive edge clock.
+Creating register for signal `\spriterend.\s_act_d' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$823' with positive edge clock.
+Creating register for signal `\spriterend.\m_act_d' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$824' with positive edge clock.
+Creating register for signal `\spriterend.\video_active_d' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$825' with positive edge clock.
+Creating register for signal `\spriterend.\m_dir_d' using process `\spriterend.$proc$spriterend.sv:98$460'.
+  created $dff cell `$procdff$826' with positive edge clock.
+
+7.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `vga.$proc$vga.sv:9$519'.
+Found and cleaned up 2 empty switches in `\vga.$proc$vga.sv:15$506'.
+Removing empty process `vga.$proc$vga.sv:15$506'.
+Found and cleaned up 1 empty switch in `\spriterend.$proc$spriterend.sv:91$491'.
+Removing empty process `spriterend.$proc$spriterend.sv:91$491'.
+Found and cleaned up 1 empty switch in `\spriterend.$proc$spriterend.sv:90$477'.
+Removing empty process `spriterend.$proc$spriterend.sv:90$477'.
+Found and cleaned up 4 empty switches in `\spriterend.$proc$spriterend.sv:111$467'.
+Removing empty process `spriterend.$proc$spriterend.sv:111$467'.
+Removing empty process `spriterend.$proc$spriterend.sv:98$460'.
+Found and cleaned up 4 empty switches in `\spriterend.$proc$spriterend.sv:67$449'.
+Removing empty process `spriterend.$proc$spriterend.sv:67$449'.
+Found and cleaned up 4 empty switches in `\spriterend.$proc$spriterend.sv:48$407'.
+Removing empty process `spriterend.$proc$spriterend.sv:48$407'.
+Cleaned up 16 empty switches.
+
+7.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mypll.
+Optimizing module vga.
+Optimizing module spriterend.
+<suppressed ~9 debug messages>
+Optimizing module top.
+
+7.5. Executing FLATTEN pass (flatten design).
+Deleting now unused module mypll.
+Deleting now unused module vga.
+Deleting now unused module spriterend.
+<suppressed ~3 debug messages>
+
+7.6. Executing TRIBUF pass.
+
+7.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~10 debug messages>
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 1 unused cells and 201 unused wires.
+<suppressed ~2 debug messages>
+
+7.10. Executing CHECK pass (checking for obvious problems).
+Checking module top...
+Found and reported 0 problems.
+
+7.11. Executing OPT pass (performing simple optimizations).
+
+7.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 218 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 193 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+7.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$553.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$556.
+    dead port 2/2 on $mux $flatten\spriterend.$procmux$559.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$565.
+    dead port 2/2 on $mux $flatten\spriterend.$procmux$568.
+    dead port 2/2 on $mux $flatten\spriterend.$procmux$574.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$583.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$586.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$589.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$595.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$598.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$601.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$607.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$610.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$613.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$619.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$622.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$625.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$631.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$634.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$640.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$643.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$649.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$652.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$658.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$661.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$667.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$673.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$679.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$685.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$703.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$706.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$709.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$715.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$718.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$721.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$727.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$730.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$733.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$739.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$742.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$745.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$751.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$754.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$760.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$763.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$769.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$772.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$778.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$781.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$787.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$793.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$799.
+    dead port 1/2 on $mux $flatten\spriterend.$procmux$805.
+Removed 54 multiplexer ports.
+<suppressed ~117 debug messages>
+
+7.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+    New ctrl vector for $pmux cell $flatten\spriterend.$procmux$536: $auto$opt_reduce.cc:137:opt_pmux$831
+    New ctrl vector for $pmux cell $flatten\spriterend.$procmux$546: $auto$opt_reduce.cc:137:opt_pmux$833
+  Optimizing cells in module \top.
+Performed a total of 2 changes.
+
+7.11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 141 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 79 unused wires.
+<suppressed ~1 debug messages>
+
+7.11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~63 debug messages>
+
+7.11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 141 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.12. Executing FSM pass (extract and optimize FSM).
+
+7.12.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register top.spriterend.m_dir_d.
+
+7.12.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\spriterend.m_dir_d' from module `\top'.
+  found $dff cell for state register: $flatten\spriterend.$procdff$826
+  root of input selection tree: \spriterend.m_dir
+  found reset state: 2'10 (guessed from mux tree)
+  found ctrl input: \spriterend.min_ [0]
+  found ctrl input: \spriterend.min_ [1]
+  found ctrl input: \spriterend.min_ [2]
+  found ctrl input: \spriterend.min_ [3]
+  found state code: 2'00
+  found state code: 2'11
+  found state code: 2'01
+  found state code: 2'10
+  found ctrl output: $flatten\spriterend.$eq$spriterend.sv:108$464_Y
+  found ctrl output: $flatten\spriterend.$eq$spriterend.sv:108$463_Y
+  ctrl inputs: \spriterend.min_
+  ctrl outputs: { \spriterend.m_dir $flatten\spriterend.$eq$spriterend.sv:108$463_Y $flatten\spriterend.$eq$spriterend.sv:108$464_Y }
+  transition:       2'00 4'0000 ->       2'00 4'0010
+  transition:       2'00 4'1000 ->       2'11 4'1110
+  transition:       2'00 4'-100 ->       2'00 4'0010
+  transition:       2'00 4'--10 ->       2'01 4'0110
+  transition:       2'00 4'---1 ->       2'10 4'1010
+  transition:       2'10 4'0000 ->       2'00 4'0000
+  transition:       2'10 4'1000 ->       2'11 4'1100
+  transition:       2'10 4'-100 ->       2'00 4'0000
+  transition:       2'10 4'--10 ->       2'01 4'0100
+  transition:       2'10 4'---1 ->       2'10 4'1000
+  transition:       2'01 4'0000 ->       2'00 4'0001
+  transition:       2'01 4'1000 ->       2'11 4'1101
+  transition:       2'01 4'-100 ->       2'00 4'0001
+  transition:       2'01 4'--10 ->       2'01 4'0101
+  transition:       2'01 4'---1 ->       2'10 4'1001
+  transition:       2'11 4'0000 ->       2'00 4'0000
+  transition:       2'11 4'1000 ->       2'11 4'1100
+  transition:       2'11 4'-100 ->       2'00 4'0000
+  transition:       2'11 4'--10 ->       2'01 4'0100
+  transition:       2'11 4'---1 ->       2'10 4'1000
+
+7.12.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\spriterend.m_dir_d$834' from module `\top'.
+
+7.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 7 unused cells and 7 unused wires.
+<suppressed ~8 debug messages>
+
+7.12.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\spriterend.m_dir_d$834' from module `\top'.
+
+7.12.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\spriterend.m_dir_d$834' from module `\top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1-
+  10 -> ---1
+  01 -> -1--
+  11 -> 1---
+
+7.12.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\spriterend.m_dir_d$834' from module `top':
+-------------------------------------
+
+  Information on FSM $fsm$\spriterend.m_dir_d$834 (\spriterend.m_dir_d):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \spriterend.min_ [0]
+    1: \spriterend.min_ [1]
+    2: \spriterend.min_ [2]
+    3: \spriterend.min_ [3]
+
+  Output signals:
+    0: $flatten\spriterend.$eq$spriterend.sv:108$464_Y
+    1: $flatten\spriterend.$eq$spriterend.sv:108$463_Y
+    2: \spriterend.m_dir [0]
+    3: \spriterend.m_dir [1]
+
+  State encoding:
+    0:     4'--1-
+    1:     4'---1  <RESET STATE>
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'0000   ->     0 4'0010
+      1:     0 4'-100   ->     0 4'0010
+      2:     0 4'---1   ->     1 4'1010
+      3:     0 4'--10   ->     2 4'0110
+      4:     0 4'1000   ->     3 4'1110
+      5:     1 4'0000   ->     0 4'0000
+      6:     1 4'-100   ->     0 4'0000
+      7:     1 4'---1   ->     1 4'1000
+      8:     1 4'--10   ->     2 4'0100
+      9:     1 4'1000   ->     3 4'1100
+     10:     2 4'0000   ->     0 4'0001
+     11:     2 4'-100   ->     0 4'0001
+     12:     2 4'---1   ->     1 4'1001
+     13:     2 4'--10   ->     2 4'0101
+     14:     2 4'1000   ->     3 4'1101
+     15:     3 4'0000   ->     0 4'0000
+     16:     3 4'-100   ->     0 4'0000
+     17:     3 4'---1   ->     1 4'1000
+     18:     3 4'--10   ->     2 4'0100
+     19:     3 4'1000   ->     3 4'1100
+
+-------------------------------------
+
+7.12.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\spriterend.m_dir_d$834' from module `\top'.
+
+7.13. Executing OPT pass (performing simple optimizations).
+
+7.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~3 debug messages>
+
+7.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 145 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 142 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+7.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 142 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\vga_inst.$procdff$820 ($dff) from module top (D = $flatten\vga_inst.$add$vga.sv:23$510_Y, Q = \vga_inst.col, rval = 10'0000000000).
+Adding EN signal on $flatten\vga_inst.$procdff$819 ($dff) from module top (D = $flatten\vga_inst.$procmux$525_Y, Q = \vga_inst.row).
+Adding SRST signal on $auto$ff.cc:337:slice$864 ($dffe) from module top (D = $flatten\vga_inst.$add$vga.sv:21$509_Y, Q = \vga_inst.row, rval = 10'0000000000).
+
+7.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 3 unused cells and 14 unused wires.
+<suppressed ~4 debug messages>
+
+7.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~53 debug messages>
+
+7.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 139 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.14. Executing WREDUCE pass (reducing word size of cells).
+Removed top 18 address bits (of 32) from memory init port top.$flatten\spriterend.$meminit$\memS$spriterend.sv:33$475 (spriterend.memS).
+Removed top 18 address bits (of 32) from memory init port top.$flatten\spriterend.$meminit$\memM$spriterend.sv:34$476 (spriterend.memM).
+Removed top 1 bits (of 4) from FF cell top.$auto$fsm_map.cc:172:map_fsm$839 ($dff).
+Removed top 1 bits (of 10) from port B of cell top.$lt$top.sv:33$382 ($lt).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\vga_inst.$lt$vga.sv:29$516 ($lt).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\vga_inst.$ge$vga.sv:29$515 ($ge).
+Removed top 9 bits (of 10) from port B of cell top.$flatten\vga_inst.$add$vga.sv:23$510 ($add).
+Removed top 9 bits (of 10) from port B of cell top.$flatten\vga_inst.$add$vga.sv:21$509 ($add).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$814 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$808 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$796 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$784 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$766 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$748 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$724 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$700 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$691 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$688 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$670 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$664 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$637 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$628 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$592 ($mux).
+Removed top 3 bits (of 10) from mux cell top.$flatten\spriterend.$procmux$580 ($mux).
+Removed top 1 bits (of 2) from port B of cell top.$flatten\spriterend.$procmux$542_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell top.$flatten\spriterend.$procmux$532_CMP0 ($eq).
+Removed top 18 bits (of 32) from port Y of cell top.$flatten\spriterend.$add$spriterend.sv:86$504 ($add).
+Removed top 18 bits (of 32) from port A of cell top.$flatten\spriterend.$add$spriterend.sv:86$504 ($add).
+Removed top 25 bits (of 30) from port B of cell top.$flatten\spriterend.$mul$spriterend.sv:86$503 ($mul).
+Removed top 18 bits (of 30) from port Y of cell top.$flatten\spriterend.$mul$spriterend.sv:86$503 ($mul).
+Removed top 18 bits (of 32) from port Y of cell top.$flatten\spriterend.$add$spriterend.sv:86$490 ($add).
+Removed top 18 bits (of 32) from port A of cell top.$flatten\spriterend.$add$spriterend.sv:86$490 ($add).
+Removed top 25 bits (of 30) from port B of cell top.$flatten\spriterend.$mul$spriterend.sv:86$489 ($mul).
+Removed top 18 bits (of 30) from port Y of cell top.$flatten\spriterend.$mul$spriterend.sv:86$489 ($mul).
+Removed top 1 bits (of 2) from port B of cell top.$flatten\spriterend.$eq$spriterend.sv:118$473 ($eq).
+Removed top 1 bits (of 2) from port B of cell top.$flatten\spriterend.$eq$spriterend.sv:114$469 ($eq).
+Removed top 2 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:69$451 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:69$451 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:69$451 ($sub).
+Removed top 1 bits (of 8) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:69$451 ($sub).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:59$420 ($lt).
+Removed top 2 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:59$417 ($ge).
+Removed top 24 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:59$415 ($lt).
+Removed top 3 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:59$413 ($ge).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:53$412 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:53$412 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:53$412 ($sub).
+Removed top 3 bits (of 9) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:53$412 ($sub).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:52$411 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:52$411 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:52$411 ($sub).
+Removed top 2 bits (of 9) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:52$411 ($sub).
+Removed top 2 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:51$410 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:51$410 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:51$410 ($sub).
+Removed top 1 bits (of 8) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:51$410 ($sub).
+Removed top 3 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:50$409 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:50$409 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:50$409 ($sub).
+Removed top 4 bits (of 10) from port B of cell top.$flatten\spriterend.$sub$spriterend.sv:49$408 ($sub).
+Removed top 3 bits (of 10) from port Y of cell top.$flatten\spriterend.$sub$spriterend.sv:49$408 ($sub).
+Removed top 3 bits (of 10) from port A of cell top.$flatten\spriterend.$sub$spriterend.sv:49$408 ($sub).
+Removed top 22 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:43$405 ($lt).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:43$403 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:42$401 ($lt).
+Removed top 1 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:42$399 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:41$397 ($lt).
+Removed top 2 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:41$395 ($ge).
+Removed top 24 bits (of 32) from port B of cell top.$flatten\spriterend.$lt$spriterend.sv:38$389 ($lt).
+Removed top 4 bits (of 10) from port B of cell top.$flatten\spriterend.$ge$spriterend.sv:38$388 ($ge).
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:53$412_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$4\s_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$4\s_rx[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:52$411_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$3\s_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$3\s_rx[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:51$410_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$2\s_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$2\s_rx[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:50$409_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:49$408_Y.
+Removed top 18 bits (of 32) from wire top.$flatten\spriterend.$mul$spriterend.sv:86$489_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$3\m_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$3\m_rx[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$4\m_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$sub$spriterend.sv:69$451_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$2\m_rx[9:0].
+Removed top 18 bits (of 32) from wire top.$flatten\spriterend.$mul$spriterend.sv:86$503_Y.
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$2\m_ry[9:0].
+Removed top 3 bits (of 10) from wire top.$flatten\spriterend.$4\m_rx[9:0].
+
+7.15. Executing PEEPOPT pass (run peephole optimizers).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+7.17. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module top that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\spriterend.$mul$spriterend.sv:86$489 ($mul):
+    Found 1 activation_patterns using ctrl signal \spriterend.s_act.
+    Found 1 candidates: $flatten\spriterend.$mul$spriterend.sv:86$503
+    Analyzing resource sharing with $flatten\spriterend.$mul$spriterend.sv:86$503 ($mul):
+      Found 1 activation_patterns using ctrl signal \spriterend.m_act.
+      Activation pattern for cell $flatten\spriterend.$mul$spriterend.sv:86$489: \spriterend.s_act = 1'1
+      Activation pattern for cell $flatten\spriterend.$mul$spriterend.sv:86$503: \spriterend.m_act = 1'1
+      Size of SAT problem: 41 cells, 439 variables, 1172 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\spriterend.$mul$spriterend.sv:86$489: $auto$share.cc:1068:make_cell_activation_logic$886
+      New cell: $auto$share.cc:669:make_supercell$893 ($mul)
+  Analyzing resource sharing options for $auto$share.cc:669:make_supercell$893 ($mul):
+    Found 2 activation_patterns using ctrl signal { \spriterend.s_act \spriterend.m_act }.
+    No candidates found.
+Removing 2 cells in module top:
+  Removing cell $flatten\spriterend.$mul$spriterend.sv:86$503 ($mul).
+  Removing cell $flatten\spriterend.$mul$spriterend.sv:86$489 ($mul).
+
+7.18. Executing TECHMAP pass (map to technology primitives).
+
+7.18.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/cmp2lut.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+7.18.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~478 debug messages>
+
+7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~2 debug messages>
+
+7.20. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+7.21. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module top:
+  creating $macc model for $flatten\spriterend.$add$spriterend.sv:86$504 ($add).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:82$501 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:49$408 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:50$409 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:51$410 ($sub).
+  creating $macc model for $flatten\spriterend.$add$spriterend.sv:86$490 ($add).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:52$411 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:53$412 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:69$451 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:84$502 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:82$487 ($sub).
+  creating $macc model for $flatten\spriterend.$sub$spriterend.sv:84$488 ($sub).
+  creating $macc model for $auto$share.cc:669:make_supercell$893 ($mul).
+  creating $macc model for $flatten\vga_inst.$add$vga.sv:21$509 ($add).
+  creating $macc model for $flatten\vga_inst.$add$vga.sv:23$510 ($add).
+  creating $alu model for $macc $flatten\vga_inst.$add$vga.sv:23$510.
+  creating $alu model for $macc $flatten\vga_inst.$add$vga.sv:21$509.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:84$488.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:82$487.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:84$502.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:69$451.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:53$412.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:52$411.
+  creating $alu model for $macc $flatten\spriterend.$add$spriterend.sv:86$490.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:51$410.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:50$409.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:49$408.
+  creating $alu model for $macc $flatten\spriterend.$sub$spriterend.sv:82$501.
+  creating $alu model for $macc $flatten\spriterend.$add$spriterend.sv:86$504.
+  creating $macc cell for $auto$share.cc:669:make_supercell$893: $auto$alumacc.cc:382:replace_macc$897
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:59$420 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:41$397 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:42$399 ($ge): new $alu
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:42$401 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:43$403 ($ge): new $alu
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:43$405 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:38$389 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:59$413 ($ge): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:41$395 ($ge): new $alu
+  creating $alu model for $flatten\spriterend.$lt$spriterend.sv:59$415 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:59$417 ($ge): new $alu
+  creating $alu model for $flatten\vga_inst.$ge$vga.sv:28$511 ($ge): new $alu
+  creating $alu model for $flatten\vga_inst.$lt$vga.sv:28$512 ($lt): new $alu
+  creating $alu model for $flatten\vga_inst.$ge$vga.sv:29$515 ($ge): new $alu
+  creating $alu model for $flatten\vga_inst.$lt$vga.sv:29$516 ($lt): new $alu
+  creating $alu model for $flatten\spriterend.$ge$spriterend.sv:38$388 ($ge): new $alu
+  creating $alu model for $lt$top.sv:33$382 ($lt): new $alu
+  creating $alu model for $lt$top.sv:33$381 ($lt): new $alu
+  creating $alu cell for $lt$top.sv:33$381: $auto$alumacc.cc:512:replace_alu$916
+  creating $alu cell for $lt$top.sv:33$382: $auto$alumacc.cc:512:replace_alu$921
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:38$388: $auto$alumacc.cc:512:replace_alu$926
+  creating $alu cell for $flatten\vga_inst.$lt$vga.sv:29$516: $auto$alumacc.cc:512:replace_alu$939
+  creating $alu cell for $flatten\vga_inst.$ge$vga.sv:29$515: $auto$alumacc.cc:512:replace_alu$944
+  creating $alu cell for $flatten\vga_inst.$lt$vga.sv:28$512: $auto$alumacc.cc:512:replace_alu$957
+  creating $alu cell for $flatten\vga_inst.$ge$vga.sv:28$511: $auto$alumacc.cc:512:replace_alu$962
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:59$417: $auto$alumacc.cc:512:replace_alu$975
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:59$415: $auto$alumacc.cc:512:replace_alu$988
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:41$395: $auto$alumacc.cc:512:replace_alu$993
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:59$413: $auto$alumacc.cc:512:replace_alu$1006
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:38$389: $auto$alumacc.cc:512:replace_alu$1019
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:43$405: $auto$alumacc.cc:512:replace_alu$1024
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:43$403: $auto$alumacc.cc:512:replace_alu$1029
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:42$401: $auto$alumacc.cc:512:replace_alu$1042
+  creating $alu cell for $flatten\spriterend.$ge$spriterend.sv:42$399: $auto$alumacc.cc:512:replace_alu$1047
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:41$397: $auto$alumacc.cc:512:replace_alu$1060
+  creating $alu cell for $flatten\spriterend.$lt$spriterend.sv:59$420: $auto$alumacc.cc:512:replace_alu$1065
+  creating $alu cell for $flatten\spriterend.$add$spriterend.sv:86$504: $auto$alumacc.cc:512:replace_alu$1070
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:82$501: $auto$alumacc.cc:512:replace_alu$1073
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:49$408: $auto$alumacc.cc:512:replace_alu$1076
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:50$409: $auto$alumacc.cc:512:replace_alu$1079
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:51$410: $auto$alumacc.cc:512:replace_alu$1082
+  creating $alu cell for $flatten\spriterend.$add$spriterend.sv:86$490: $auto$alumacc.cc:512:replace_alu$1085
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:52$411: $auto$alumacc.cc:512:replace_alu$1088
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:53$412: $auto$alumacc.cc:512:replace_alu$1091
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:69$451: $auto$alumacc.cc:512:replace_alu$1094
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:84$502: $auto$alumacc.cc:512:replace_alu$1097
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:82$487: $auto$alumacc.cc:512:replace_alu$1100
+  creating $alu cell for $flatten\spriterend.$sub$spriterend.sv:84$488: $auto$alumacc.cc:512:replace_alu$1103
+  creating $alu cell for $flatten\vga_inst.$add$vga.sv:21$509: $auto$alumacc.cc:512:replace_alu$1106
+  creating $alu cell for $flatten\vga_inst.$add$vga.sv:23$510: $auto$alumacc.cc:512:replace_alu$1109
+  created 32 $alu and 1 $macc cells.
+
+7.22. Executing OPT pass (performing simple optimizations).
+
+7.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 189 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~53 debug messages>
+
+7.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.22.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 189 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.22.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+7.22.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.22.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.22.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~53 debug messages>
+
+7.22.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.22.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 189 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.22.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.22.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.22.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.23. Executing MEMORY pass.
+
+7.23.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.23.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.23.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.23.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.23.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\spriterend.memS'[0] in module `\top': merging output FF to cell.
+Checking read port `\spriterend.memM'[0] in module `\top': merging output FF to cell.
+
+7.23.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+7.23.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.23.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.23.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.25. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+found attribute 'ram_style = block' on memory top.spriterend.memS, forced mapping to block RAM
+mapping memory top.spriterend.memS via $__ICE40_RAM4K_
+found attribute 'ram_style = block' on memory top.spriterend.memM, forced mapping to block RAM
+mapping memory top.spriterend.memM via $__ICE40_RAM4K_
+<suppressed ~98 debug messages>
+
+7.26. Executing TECHMAP pass (map to technology primitives).
+
+7.26.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+7.26.2. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+7.26.3. Continuing TECHMAP pass.
+Using template $paramod$eba69c1beb572eba1f24e39b6f5b472726829159$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+Using template $paramod$0c88f28980bb7c7865331f2c92b9dbb0fac4b281$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+Using template $paramod$6f9754ca57bcdc819f35154a39be3adaeaa1681d$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+Using template $paramod$71c78ef2f80900ea1494a51b332fec58b30544e8$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+Using template $paramod$adbef352f45226ecf09ad54420582d6ce09a150b$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
+No more expansions possible.
+<suppressed ~119 debug messages>
+
+7.27. Executing ICE40_BRAMINIT pass.
+
+7.28. Executing OPT pass (performing simple optimizations).
+
+7.28.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~113 debug messages>
+
+7.28.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 237 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 215 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+7.28.3. Executing OPT_DFF pass (perform DFF optimizations).
+Removing always-active EN on $auto$memory_libmap.cc:1669:generate_mux$1132 ($dffe) from module top.
+Adding SRST signal on $auto$memory_libmap.cc:1669:generate_mux$1132 ($dffe) from module top (D = \spriterend.rot_addr$func$spriterend.sv:91$385.$result [13:11], Q = $auto$memory_libmap.cc:1668:generate_mux$1131, rval = 3'000).
+Removing always-active EN on $auto$memory_libmap.cc:1669:generate_mux$1119 ($dffe) from module top.
+Adding SRST signal on $auto$memory_libmap.cc:1669:generate_mux$1119 ($dffe) from module top (D = \spriterend.rot_addr$func$spriterend.sv:90$384.$result [13:11], Q = $auto$memory_libmap.cc:1668:generate_mux$1118, rval = 3'000).
+
+7.28.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 5 unused cells and 176 unused wires.
+<suppressed ~6 debug messages>
+
+7.28.5. Rerunning OPT passes. (Removed registers in this run.)
+
+7.28.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.28.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 210 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.28.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.28.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.28.10. Finished fast OPT passes.
+
+7.29. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.30. Executing OPT pass (performing simple optimizations).
+
+7.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 210 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.30.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+7.30.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$550:
+      Old ports: A=6'101010, B=6'000000, Y=$flatten\spriterend.$4\rgb[5:0]
+      New ports: A=1'1, B=1'0, Y=$flatten\spriterend.$4\rgb[5:0] [1]
+      New connections: { $flatten\spriterend.$4\rgb[5:0] [5:2] $flatten\spriterend.$4\rgb[5:0] [0] } = { $flatten\spriterend.$4\rgb[5:0] [1] 1'0 $flatten\spriterend.$4\rgb[5:0] [1] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$712:
+      Old ports: A=2'00, B=2'11, Y=$flatten\spriterend.$4\s_dir[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\spriterend.$4\s_dir[1:0] [0]
+      New connections: $flatten\spriterend.$4\s_dir[1:0] [1] = $flatten\spriterend.$4\s_dir[1:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$ternary$spriterend.sv:108$466:
+      Old ports: A=6'110000, B=6'000011, Y=\spriterend.fillc
+      New ports: A=2'10, B=2'01, Y={ \spriterend.fillc [4] \spriterend.fillc [0] }
+      New connections: { \spriterend.fillc [5] \spriterend.fillc [3:1] } = { \spriterend.fillc [4] 2'00 \spriterend.fillc [0] }
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$562:
+      Old ports: A=$flatten\spriterend.$4\rgb[5:0], B=\spriterend.fillc, Y=$flatten\spriterend.$3\rgb[5:0]
+      New ports: A={ $flatten\spriterend.$4\rgb[5:0] [1] 1'0 $flatten\spriterend.$4\rgb[5:0] [1] $flatten\spriterend.$4\rgb[5:0] [1] 1'0 }, B={ \spriterend.fillc [4] \spriterend.fillc [4] 1'0 \spriterend.fillc [0] \spriterend.fillc [0] }, Y={ $flatten\spriterend.$3\rgb[5:0] [5:3] $flatten\spriterend.$3\rgb[5:0] [1:0] }
+      New connections: $flatten\spriterend.$3\rgb[5:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$757:
+      Old ports: A=$flatten\spriterend.$4\s_dir[1:0], B=2'00, Y=$flatten\spriterend.$3\s_dir[1:0]
+      New ports: A=$flatten\spriterend.$4\s_dir[1:0] [0], B=1'0, Y=$flatten\spriterend.$3\s_dir[1:0] [0]
+      New connections: $flatten\spriterend.$3\s_dir[1:0] [1] = $flatten\spriterend.$3\s_dir[1:0] [0]
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$571:
+      Old ports: A=$flatten\spriterend.$3\rgb[5:0], B=6'000000, Y=$flatten\spriterend.$2\rgb[5:0]
+      New ports: A={ $flatten\spriterend.$3\rgb[5:0] [5:3] $flatten\spriterend.$3\rgb[5:0] [1:0] }, B=5'00000, Y={ $flatten\spriterend.$2\rgb[5:0] [5:3] $flatten\spriterend.$2\rgb[5:0] [1:0] }
+      New connections: $flatten\spriterend.$2\rgb[5:0] [2] = 1'0
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\spriterend.$procmux$577:
+      Old ports: A=6'000000, B=$flatten\spriterend.$2\rgb[5:0], Y=\spriterend.rgb
+      New ports: A=5'00000, B={ $flatten\spriterend.$2\rgb[5:0] [5:3] $flatten\spriterend.$2\rgb[5:0] [1:0] }, Y={ \spriterend.rgb [5:3] \spriterend.rgb [1:0] }
+      New connections: \spriterend.rgb [2] = 1'0
+  Optimizing cells in module \top.
+Performed a total of 7 changes.
+
+7.30.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 210 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.30.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.30.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.30.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.30.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.30.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+7.30.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+7.30.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 210 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.30.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.30.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.30.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.30.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.31. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+7.32. Executing TECHMAP pass (map to technology primitives).
+
+7.32.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.32.2. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+7.32.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $bmux.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_80_ice40_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_80_ice40_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_80_ice40_alu for cells of type $alu.
+Using template $paramod$d597a1d02e4b78ac244cbe0a6bc64f098a6f19e7\_80_ice40_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_80_ice40_alu for cells of type $alu.
+Using template $paramod$9699ccbb68cfad48661eb40c19d5fa33ac2f3024\_80_ice40_alu for cells of type $alu.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_80_ice40_alu for cells of type $alu.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_80_ice40_alu for cells of type $alu.
+Using template $paramod$84080732754e0a1b49900de9a1f112a13f8436c0\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_80_ice40_alu for cells of type $alu.
+Using template $paramod$22b95c1bfeece9a7c6bf4fcd9399e4ee87091e97\_80_ice40_alu for cells of type $alu.
+Using template $paramod$94b2d39efe5cee36393111e3a7a149e3dba7e8c5\_80_ice40_alu for cells of type $alu.
+Using template $paramod$0bf21d6ba6357507623b189abbc1d6f284d75c81\_80_ice40_alu for cells of type $alu.
+Using template $paramod$5042debdcb1fbd120a67f55dfe5b3afe2a9f08e5\_80_ice40_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_80_ice40_alu for cells of type $alu.
+Using template $paramod$cd54e322aa4265ca236096fe4bb634aaec4e39b4\_80_ice40_alu for cells of type $alu.
+Using template $paramod$3fe4bdf8d597404bdd222c1fea42f692fdc77de4\_80_ice40_alu for cells of type $alu.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_80_ice40_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_80_ice40_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add $auto$share.cc:659:make_supercell$888 * 5'10111 (7x5 bits, unsigned)
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$231afaec00e6fad0c71d9f677e0405124d548ad2\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+No more expansions possible.
+<suppressed ~890 debug messages>
+
+7.33. Executing OPT pass (performing simple optimizations).
+
+7.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~933 debug messages>
+
+7.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 1093 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 970 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 962 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~393 debug messages>
+Removed a total of 131 cells.
+
+7.33.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.33.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 48 unused cells and 782 unused wires.
+<suppressed ~49 debug messages>
+
+7.33.5. Finished fast OPT passes.
+
+7.34. Executing ICE40_OPT pass (performing simple optimizations).
+
+7.34.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$916.slice[0].carry: CO=\vga_inst.col [7]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$921.slice[0].carry: CO=\vga_inst.row [5]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$926.slice[0].carry: CO=\vga_inst.row [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$939.slice[0].carry: CO=\vga_inst.row [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$944.slice[0].carry: CO=\vga_inst.row [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$957.slice[0].carry: CO=\vga_inst.col [4]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$962.slice[0].carry: CO=\vga_inst.col [4]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$975.slice[0].carry: CO=\vga_inst.row [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$988.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$993.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1006.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1019.slice[0].carry: CO=\vga_inst.row [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1024.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1029.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1042.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1047.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1060.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1065.slice[0].carry: CO=\vga_inst.row [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1073.slice[0].carry: CO=$auto$alumacc.cc:512:replace_alu$1073.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1076.slice[0].carry: CO=\vga_inst.row [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1079.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1082.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1088.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1091.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1094.slice[0].carry: CO=\vga_inst.row [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1097.slice[0].carry: CO=$auto$alumacc.cc:512:replace_alu$1097.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1100.slice[0].carry: CO=$auto$alumacc.cc:512:replace_alu$1100.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1103.slice[0].carry: CO=$auto$alumacc.cc:512:replace_alu$1103.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1106.slice[0].carry: CO=\vga_inst.row [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$alumacc.cc:512:replace_alu$1109.slice[0].carry: CO=\vga_inst.col [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$maccmap.cc:240:synth$1713.slice[0].carry: CO=1'0
+
+7.34.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~15 debug messages>
+
+7.34.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 906 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 889 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+7.34.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.34.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 4 unused cells and 0 unused wires.
+<suppressed ~4 debug messages>
+
+7.34.6. Rerunning OPT passes. (Removed registers in this run.)
+
+7.34.7. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) top.$auto$maccmap.cc:240:synth$1713.slice[1].carry: CO=1'0
+
+7.34.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.34.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 885 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.34.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.34.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.34.12. Rerunning OPT passes. (Removed registers in this run.)
+
+7.34.13. Running ICE40 specific optimizations.
+
+7.34.14. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.34.15. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 885 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.34.16. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.34.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.34.18. Finished OPT passes. (There is nothing left to do.)
+
+7.35. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+7.36. Executing TECHMAP pass (map to technology primitives).
+
+7.36.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+7.36.2. Continuing TECHMAP pass.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
+No more expansions possible.
+<suppressed ~53 debug messages>
+
+7.37. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.38. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1073.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1097.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1100.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1103.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1106.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$1109.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$926.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$975.slice[0].carry ($lut).
+Mapping top.$auto$alumacc.cc:512:replace_alu$988.slice[0].carry ($lut).
+Mapping top.$auto$maccmap.cc:240:synth$1713.slice[0].carry ($lut).
+Mapping top.$auto$maccmap.cc:240:synth$1713.slice[1].carry ($lut).
+
+7.39. Executing ICE40_OPT pass (performing simple optimizations).
+
+7.39.1. Running ICE40 specific optimizations.
+
+7.39.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~222 debug messages>
+
+7.39.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 896 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 877 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+7.39.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.39.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 2 unused cells and 211 unused wires.
+<suppressed ~3 debug messages>
+
+7.39.6. Rerunning OPT passes. (Removed registers in this run.)
+
+7.39.7. Running ICE40 specific optimizations.
+
+7.39.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+7.39.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 875 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+7.39.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.39.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+7.39.12. Finished OPT passes. (There is nothing left to do.)
+
+7.40. Executing TECHMAP pass (map to technology primitives).
+
+7.40.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+7.40.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.41. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+7.42. Executing TECHMAP pass (map to technology primitives).
+
+7.42.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/gate2lut.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/gate2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_not'.
+Generating RTLIL representation for module `\_90_lut_or'.
+Generating RTLIL representation for module `\_90_lut_and'.
+Generating RTLIL representation for module `\_90_lut_xor'.
+Generating RTLIL representation for module `\_90_lut_mux'.
+Successfully finished Verilog frontend.
+
+7.42.2. Continuing TECHMAP pass.
+Using template _90_lut_not for cells of type $_NOT_.
+Using template _90_lut_and for cells of type $_AND_.
+Using template _90_lut_or for cells of type $_OR_.
+Using template _90_lut_mux for cells of type $_MUX_.
+Using template _90_lut_xor for cells of type $_XOR_.
+No more expansions possible.
+<suppressed ~605 debug messages>
+
+7.43. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+7.44. Executing TECHMAP pass (map to technology primitives).
+
+7.44.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+7.44.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 147 unused cells and 2384 unused wires.
+
+7.45. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      698
+  1-LUT              105
+  2-LUT              371
+  3-LUT              222
+  with \SB_CARRY    (#0)  108
+  with \SB_CARRY    (#1)   85
+
+Eliminating LUTs.
+Number of LUTs:      698
+  1-LUT              105
+  2-LUT              371
+  3-LUT              222
+  with \SB_CARRY    (#0)  108
+  with \SB_CARRY    (#1)   85
+
+Combining LUTs.
+Number of LUTs:      434
+  1-LUT               38
+  2-LUT              127
+  3-LUT              160
+  4-LUT              109
+  with \SB_CARRY    (#0)  108
+  with \SB_CARRY    (#1)   85
+
+Eliminated 0 LUTs.
+Combined 264 LUTs.
+<suppressed ~7670 debug messages>
+
+7.46. Executing TECHMAP pass (map to technology primitives).
+
+7.46.1. Executing Verilog-2005 frontend: C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `C:\Users\chloe\APIO~1\packages\OSS-CA~1\bin\../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+7.46.2. Continuing TECHMAP pass.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=s32'00000000000000000000000000000100\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=s32'00000000000000000000000000000100\LUT=4'1000 for cells of type $lut.
+Using template $paramod$1698bb7350a5ea3a06024e84bfe74a9a89c07fad$lut for cells of type $lut.
+Using template $paramod$86e4ac392b89fc0cba75f5d7a03d15d56a120fdd$lut for cells of type $lut.
+Using template $paramod$893a2d12b22003de091303ae130ec3e6b450bef2$lut for cells of type $lut.
+Using template $paramod$5adc0744972d412a87bad377fc9b6173013074e5$lut for cells of type $lut.
+Using template $paramod$f12f5c320f33b032a5d8e9643b181e1c187aab62$lut for cells of type $lut.
+Using template $paramod$995ba512a447d27709010e6e3906195ddd4dff0a$lut for cells of type $lut.
+Using template $paramod$cf174632b927f5e6ba0aebb22ee4c62ffb5cc2be$lut for cells of type $lut.
+Using template $paramod$e60b68dda858c16a200321e7570e7a283c81d57c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=s32'00000000000000000000000000000100\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$2991a9166162362f9843a52417028067813fc539$lut for cells of type $lut.
+Using template $paramod$9f18f1fe9efe630955a9cd3a986ff680b7e411fe$lut for cells of type $lut.
+Using template $paramod$a733b6fe49b7ba05eaee7eaf8518752ab060e6e3$lut for cells of type $lut.
+Using template $paramod$92b691340760c0585f421be09ef45d4f4fc1dd35$lut for cells of type $lut.
+Using template $paramod$cc7dce79a6c034945d914e06bca08a33e61e3cfc$lut for cells of type $lut.
+Using template $paramod$6aa498f357ba98b8be1c0c40af1767e91ef1e792$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=s32'00000000000000000000000000000100\LUT=4'1110 for cells of type $lut.
+Using template $paramod$db3cc515e6967efc802249619c7772e9ca1c5c71$lut for cells of type $lut.
+Using template $paramod$7125b224d5920c893c2dd3de98a266451c2ebe7d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=s32'00000000000000000000000000000100\LUT=4'0110 for cells of type $lut.
+Using template $paramod$a2161e0ff63473b956f010bd464c962bfbfde455$lut for cells of type $lut.
+Using template $paramod$049b0a8e57f5a50dbe3573669215a6eec4d07011$lut for cells of type $lut.
+Using template $paramod$f6e6b06ace8e36caf9ec39ee3df1ccbc957998a4$lut for cells of type $lut.
+Using template $paramod$990f0fb2b3d003f8b16e47a6e2203c03f05c2581$lut for cells of type $lut.
+Using template $paramod$0de052767abdccc3aefc818722bdc3c7850d25d6$lut for cells of type $lut.
+Using template $paramod$222013da32dac75e53a35356c41179e6429d068c$lut for cells of type $lut.
+Using template $paramod$6ccefaf8ce04bfd5321abe86b26e09cadba5b353$lut for cells of type $lut.
+Using template $paramod$9e59c5d219363f480ed59c38c2d654c6e80338f8$lut for cells of type $lut.
+Using template $paramod$8e7f4d4ed756f4811a3508507d4f415d009fa256$lut for cells of type $lut.
+Using template $paramod$eacec56d9f8a17dd8bd05ab410777702ff3be351$lut for cells of type $lut.
+Using template $paramod$b0921904cd0556b160571789093bb927ff74536c$lut for cells of type $lut.
+Using template $paramod$05bb6b467fb98a0bc5f2fcdc10c19875585f6f2b$lut for cells of type $lut.
+Using template $paramod$cc07ab514b971880119f9fe9b1aa7ceb19c26d08$lut for cells of type $lut.
+Using template $paramod$93fad86b93630519b724b38379e05ca19e0bd207$lut for cells of type $lut.
+Using template $paramod$2274a105a4a0f2ee10298ac11fa23fbea35642e1$lut for cells of type $lut.
+Using template $paramod$baee406d84fe0a8ab3e46482a4f51900848b9595$lut for cells of type $lut.
+Using template $paramod$47181dcfc5a6013ee1e6e2d6e8b01b015ede57e5$lut for cells of type $lut.
+Using template $paramod$6d750ee364e5cb02208039f7320c0ba93cf35228$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~957 debug messages>
+Removed 0 unused cells and 1037 unused wires.
+
+7.47. Executing AUTONAME pass.
+Renamed 897 objects in module top (127 iterations).
+<suppressed ~897 debug messages>
+
+7.48. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `top'. Setting top module to top.
+
+7.48.1. Analyzing design hierarchy..
+Top module:  \top
+
+7.48.2. Analyzing design hierarchy..
+Top module:  \top
+Removed 0 unused modules.
+
+7.49. Printing statistics.
+
+=== top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      283 wires
+     1750 wire bits
+      283 public wires
+     1750 public wire bits
+        7 ports
+       10 port bits
+       14 cells
+        3   $scopeinfo
+        1   SB_PLL40_CORE
+       10   SB_RAM40_4K
+      682 submodules
+      217   SB_CARRY
+        5   SB_DFF
+       10   SB_DFFESR
+       16   SB_DFFSR
+      434   SB_LUT4
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       14 top
+
+        +----------Count including submodules.
+        | 
+      283 wires
+     1750 wire bits
+      283 public wires
+     1750 public wire bits
+        7 ports
+       10 port bits
+        - memories
+        - memory bits
+        - processes
+       14 cells
+        3   $scopeinfo
+        1   SB_PLL40_CORE
+       10   SB_RAM40_4K
+      682 submodules
+      217   SB_CARRY
+        5   SB_DFF
+       10   SB_DFFESR
+       16   SB_DFFSR
+      434   SB_LUT4
+
+7.50. Executing CHECK pass (checking for obvious problems).
+Checking module top...
+Found and reported 0 problems.
+
+7.51. Executing JSON backend.
+
+End of script. Logfile hash: ae729973d6
+Yosys 0.63+173 (git sha1 66306a8ca-dirty, x86_64-w64-mingw32-g++ 13.2.1 -O3)
+Time spent: 1% 24x read_verilog (0 sec), 1% 24x opt_expr (0 sec), ...

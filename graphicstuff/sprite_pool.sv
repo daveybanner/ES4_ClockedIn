@@ -1,7 +1,7 @@
 module sprite_pool #(
     parameter int N        = 16,
-    parameter int SPR_W    = 16,
-    parameter int SPR_H    = 16,
+    parameter int SPR_W    = 92,
+    parameter int SPR_H    = 92,
     parameter int SCREEN_W = 640,
     parameter int SCREEN_H = 480,
     parameter int SPEED    = 1            // pixels per frame
