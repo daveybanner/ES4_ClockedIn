@@ -2,12 +2,20 @@ module screen_renderer(
     input  wire        clk,
     input  wire [9:0]  x, y,
     input  wire        video_active,
-    input  wire [1:0]  screen,      // 0=start, 1=easy, 2=medium, 3=hard
-    input  wire [1:0]  cursor,      // selected option, 0..3
+    input  logic [1:0] game_state,  // 0 = difficulty menu, 1 = song menu
+    input  logic [1:0] diff,        // 0 easy, 1 medium, 2 hard
+    input  logic [1:0] song,        // 0-3
     output logic [1:0] vga_r, vga_g, vga_b
 );
     // 1 = show arrows at every option on this screen (for tuning), 0 = only the selected one
     localparam DEBUG_ALL = 1'b1;
+
+    logic [1:0] screen, cursor;
+    // if game_gate = 0, show diff_select screen, otherwise, show the song menu 
+    // for the difficulty the player selected
+    assign screen = (game_state == 2'd0) ? 2'd0 : diff + 2'd1;
+    // on diff menu: cursor = diff, on song menu: cursor = song
+    assign cursor = (game_state == 2'd0) ? diff : song;
 
     localparam [5:0] IND_COLOR = 6'b111100;   // yellow
     localparam [5:0] BG        = 6'b000011;   // dark blue
