@@ -1,0 +1,63 @@
+module menu_logic (
+    input  logic clk,
+    input  logic reset,
+    input  logic [3:0] player, // 1000 left, 0100 up, 0010 down, 0001 right
+    input  logic game_over,  // high when the song ends, go back to menu
+    output logic [1:0] difficulty,  // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
+    output logic [1:0] song,        // 0-3
+    output logic start_game   // high while the game is running
+);
+
+    typedef enum logic [1:0] {
+        DIFF_SELECT,
+        SONG_SELECT,
+        PLAYING
+    } state_t;
+
+    state_t state;
+
+    // check to make sure only one action is made on one button press
+    logic [3:0] player_prev;
+    logic [3:0] pressed;
+
+    assign pressed = player & ~player_prev;
+
+    logic left_p, up_p, right_p;
+    assign left_p  = pressed[3];
+    assign up_p    = pressed[2];
+    assign right_p = pressed[0];
+
+    // Menu state machine
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            state       <= DIFF_SELECT;
+            difficulty  <= 2'd0;
+            song        <= 2'd0;
+            player_prev <= 4'b0000;
+        end else begin
+            player_prev <= player;
+
+        case (state)
+            DIFF_SELECT: begin
+                if (right_p && difficulty != 2) difficulty <= difficulty + 1;
+                if (left_p  && difficulty != 0) difficulty <= difficulty - 1;
+                if (up_p) state <= SONG_SELECT;
+            end
+
+            SONG_SELECT: begin
+                if (right_p && song != 3) song  <= song + 1;
+                if (left_p && song != 0)  song  <= song - 1;
+                if (up_p) state <= PLAYING;
+            end
+
+            PLAYING:
+                if (game_over) state <= DIFF_SELECT;
+
+            default: state <= DIFF_SELECT;
+        endcase
+        end
+    end
+
+    assign start_game = (state == PLAYING);
+
+endmodule

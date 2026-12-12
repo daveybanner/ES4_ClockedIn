@@ -1,0 +1,194 @@
+$date
+	Fri Dec 11 16:51:47 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module ram_write_tb $end
+$var wire 4 ! outputarrows [3:0] $end
+$var parameter 32 " NUM_WRITES $end
+$var reg 1 # beat $end
+$var reg 1 $ clk $end
+$var reg 4 % inputarrows [3:0] $end
+$var reg 1 & skip $end
+$var reg 1 ' start $end
+$var reg 9 ( w_ptr_before [8:0] $end
+$var integer 32 ) i [31:0] $end
+$var integer 32 * writes_done [31:0] $end
+$scope module u_dut $end
+$var wire 1 # beat $end
+$var wire 1 $ clk $end
+$var wire 4 + inputarrows [3:0] $end
+$var wire 1 & skip $end
+$var wire 1 ' start $end
+$var wire 1 , we $end
+$var wire 4 - ram_r_data [3:0] $end
+$var wire 4 . outputarrows [3:0] $end
+$var reg 1 / active_play $end
+$var reg 9 0 r_ptr [8:0] $end
+$var reg 9 1 w_ptr [8:0] $end
+$scope module looper_ram $end
+$var wire 1 $ clk $end
+$var wire 9 2 r_addr [8:0] $end
+$var wire 4 3 r_data [3:0] $end
+$var wire 9 4 w_addr [8:0] $end
+$var wire 4 5 w_data [3:0] $end
+$var wire 1 , w_enable $end
+$var parameter 32 6 ADDR_WIDTH $end
+$var parameter 32 7 N_WORDS $end
+$var parameter 32 8 WORD_SIZE $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 8
+b1000000000 7
+b1001 6
+b1000 "
+$end
+#0
+$dumpvars
+b0 5
+b0 4
+bx 3
+b0 2
+b0 1
+b0 0
+0/
+b0 .
+bx -
+0,
+b0 +
+b0 *
+bx )
+bx (
+0'
+1&
+b0 %
+1$
+0#
+b0 !
+$end
+#5000
+b0 (
+b1000 %
+b1000 +
+b1000 5
+0$
+#10000
+1$
+#15000
+1,
+0&
+b1 %
+b1 +
+b1 5
+0$
+#20000
+b1 -
+b1 3
+b1 1
+b1 4
+1$
+#21000
+b1 *
+#25000
+b1 (
+b10 %
+b10 +
+b10 5
+0$
+#30000
+b10 1
+b10 4
+1$
+#31000
+b10 *
+#35000
+b10 (
+b100 %
+b100 +
+b100 5
+0$
+#40000
+b11 1
+b11 4
+1$
+#41000
+b11 *
+#45000
+b11 (
+b1000 %
+b1000 +
+b1000 5
+0$
+#50000
+b100 1
+b100 4
+1$
+#51000
+b100 *
+#55000
+b100 (
+b1 %
+b1 +
+b1 5
+0$
+#60000
+b101 1
+b101 4
+1$
+#61000
+b101 *
+#65000
+b101 (
+b10 %
+b10 +
+b10 5
+0$
+#70000
+b110 1
+b110 4
+1$
+#71000
+b110 *
+#75000
+b110 (
+b100 %
+b100 +
+b100 5
+0$
+#80000
+b111 1
+b111 4
+1$
+#81000
+b111 *
+#85000
+b111 (
+b1000 %
+b1000 +
+b1000 5
+0$
+#90000
+b1000 1
+b1000 4
+1$
+#91000
+b1000 *
+#95000
+0,
+1'
+1&
+0$
+#100000
+b0 1
+b0 4
+1$
+#101000
+b1000 )
