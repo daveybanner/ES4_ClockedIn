@@ -65,11 +65,11 @@ module sprite_renderer(
 
     // Finding new attributes of the next arrow
     // TO BE CHANGED PLS LEAVE ALONE FOR NOW :)
-    logic [9:0] new_arr_x;
-    logic new_arrow; // Get this from arrow generation
+    logic [9:0] new_arr_x; // X position of new arrow
+    logic new_arrow; // Get this from arrow generation (1 = draw new arrow, 0 = no new arrow to draw)
     logic 
     always_comb begin
-        case(new_arr_dir):
+        case(new_arr_dir): // new_arr_dir comes from arrow generation
             4'b1000: new_arr_x = LEFT_X;
             4'b0100: new_arr_x = UP_X;
             4'b0010: new_arr_x = DOWN_X;
@@ -77,9 +77,10 @@ module sprite_renderer(
             default: new_arr_x = LEFT_X;
         endcase
     end
-    logic draw_moving;
-    logic [3:0] arr_to_draw;
-    logic [$clog2(W)-1:0] arr_col, arr_row;
+    // Logic variables to define if the current pixel should be an arrow, and if so, what color to draw
+    logic draw_moving_arr; // 1 if the current pixel should be a moving arrow, 0  if not
+    logic [3:0] arr_id_td; // td = to draw
+    logic [$clog2(W)-1:0] arr_col_td, arr_row_td; // portion of arrow image that needs to be drawn
     sprite_pool moving_arrows(
         .clk(clk), .rst(arr_rst), .frame_tick(~video_active), 
         .spawn_req(new_arrow), .spawn_x(new_arr_x), .spawn_id(new_arr_dir),
