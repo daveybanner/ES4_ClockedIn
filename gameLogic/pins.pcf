@@ -10,7 +10,11 @@ set_io led_difficulty[0] 45
 set_io led_song[1] 48 // blue
 set_io led_song[0] 3
 
-set_io led_arrow[3] 43
+set_io led_arrow[3] 43 // blue
 set_io led_arrow[2] 34
 set_io led_arrow[1] 37
 set_io led_arrow[0] 31
+
+set_io led_result[2] 32
+set_io led_result[1] 27
+set_io led_result[0] 26

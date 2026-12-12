@@ -8,11 +8,21 @@ module top (
     output logic [1:0] led_difficulty, // 00 easy, 01 medium, 10 hard
     output logic [1:0] led_song,       // 00-11
     output logic [3:0] led_arrow,      // arrow to press: left, up, down, right
-    //output logic [2:0] led_result,     // last arrow: 100 full, 010 half, 001 miss
+    output logic [2:0] led_result,     // last arrow: 100 full, 010 half, 001 miss
 );
     logic clk;
     clock u_clock (.clk(clk));
- 
+
+    // reads button presses every 10 ms to prevent bouncing
+    logic [17:0] tick = 18'd0;
+    logic [3:0]  buttons = 4'b0000;
+
+    always_ff @(posedge clk) begin
+        tick <= tick + 18'd1;
+        if (tick == 18'd0)
+            buttons <= {btn_left, btn_up, btn_down, btn_right};
+    end
+
     logic [1:0]  game_state, difficulty, song;
     logic [3:0]  correct_arrow;
     logic        beat, full, half, miss;
@@ -21,7 +31,7 @@ module top (
     logic [7:0]  combo;
  
     game u_game (
-        .clk(clk), .player({btn_left, btn_up, btn_down, btn_right}),
+        .clk(clk), .player(buttons),
         .game_state(game_state), .difficulty(difficulty), .song(song),
         .correct_arrow(correct_arrow), .beat(beat), .beats_played(beats_played),
         .full(full), .half(half), .miss(miss),
@@ -32,11 +42,12 @@ module top (
     // see on an LED, so hold them until the next beat
     initial led_beat   = 1'b0;
     initial led_result = 3'b000;
-    always_ff @(posedge clk)
-        if (beat) begin
-            led_beat   <= ~led_beat;
+    always_ff @(posedge clk) begin
+        if (beat)
+            led_beat <= ~led_beat;
+        if (full || half || miss)
             led_result <= {full, half, miss};
-        end
+    end
  
     assign led_state      = game_state;
     assign led_difficulty = difficulty;
