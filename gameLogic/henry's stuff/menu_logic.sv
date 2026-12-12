@@ -5,7 +5,7 @@ module menu_logic (
     input  logic game_over,  // high when the song ends, go back to menu
     output logic [1:0] difficulty,  // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
     output logic [1:0] song,        // 0-3
-    output logic start_game   // high while the game is running
+    output logic [1:0] start_game   // states
 );
 
     typedef enum logic [1:0] {
@@ -14,10 +14,14 @@ module menu_logic (
         PLAYING
     } state_t;
 
-    state_t state;
+    state_t state = DIFF_SELECT;
+    initial begin
+        difficulty = 2'd0;
+        song       = 2'd0;
+    end
 
     // check to make sure only one action is made on one button press
-    logic [3:0] player_prev;
+    logic [3:0] player_prev = 4'b0000;
     logic [3:0] pressed;
 
     assign pressed = player & ~player_prev;
@@ -59,5 +63,6 @@ module menu_logic (
     end
 
     assign start_game = (state == PLAYING);
-
+    assign game_state = state;
+    
 endmodule

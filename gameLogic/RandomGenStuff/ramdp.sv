@@ -19,5 +19,5 @@ module ramdp #(
         end
     end
 
-    assign r_data = mem[r_addr];
+    always_ff @(posedge clk) r_data <= mem[r_addr];
 endmodule
