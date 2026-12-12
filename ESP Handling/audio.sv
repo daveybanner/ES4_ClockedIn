@@ -5,9 +5,7 @@ module audio (
     input  logic [1:0] song,
 
     // ESP pins
-    output logic       start_playing,
-    output logic [1:0] song_sel,
-    output logic [1:0] diff_out,
+
     input  logic       beat_started,
 
     // to game
