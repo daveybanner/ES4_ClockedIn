@@ -12,28 +12,11 @@ module sprite_renderer(
     localparam RIGHT_X = 10'd427;
 
     // Sprite positions (top-left corner)
-<<<<<<< HEAD
-    logic [9:0] x0 = 10'd121, y0 = 10'd50;
-    logic [9:0] x1 = 10'd223, y1 = 10'd50;
-    logic [9:0] x2 = 10'd325, y2 = 10'd50;
-    logic [9:0] x3 = 10'd427, y3 = 10'd50;
-
-    // SPRITE (Down Arrow) LOGIC
-    // Update x0/y0 inside an always block, ideally once per frame.
-    
-    // SPRITE (Left Arrow) LOGIC
-
-    // SPRITE 2 (Right Arrow): put whatever you want sprite 2 to do here
-
-    // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
-
-=======
     logic [9:0] x0 = LEFT_X,  y0 = 10'd50;
     logic [9:0] x1 = UP_X,    y1 = 10'd50;
     logic [9:0] x2 = DOWN_X,  y2 = 10'd50;
     logic [9:0] x3 = RIGHT_X, y3 = 10'd50;
     localparam N = 91;
->>>>>>> e5b542d6bd29c660f3b3c3f10aac4a845fbb14f9
 
     // INTERACTION LOGIC:
     wire        beat;
@@ -63,6 +46,8 @@ module sprite_renderer(
         .hs0(hs0), .hs1(hs1), .hs2(hs2)
     );
 
+
+
     // Finding new attributes of the next arrow
     // TO BE CHANGED PLS LEAVE ALONE FOR NOW :)
     logic [9:0] new_arr_x; // X position of new arrow
@@ -88,6 +73,8 @@ module sprite_renderer(
         .hit_u(arr_col), .hit_v(arr_row)
     );
     // ENDING TO BE CHANGED
+
+
     // Sprite memories (IIRRGGBB, 8464 entries each, row-major)
     logic [7:0] mem0 [0:W*H-1];
     logic [7:0] mem1 [0:W*H-1];
