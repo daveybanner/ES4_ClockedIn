@@ -12,28 +12,11 @@ module sprite_renderer(
     localparam RIGHT_X = 10'd427;
 
     // Sprite positions (top-left corner)
-<<<<<<< HEAD
-    logic [9:0] x0 = 10'd121, y0 = 10'd50;
-    logic [9:0] x1 = 10'd223, y1 = 10'd50;
-    logic [9:0] x2 = 10'd325, y2 = 10'd50;
-    logic [9:0] x3 = 10'd427, y3 = 10'd50;
-
-    // SPRITE (Down Arrow) LOGIC
-    // Update x0/y0 inside an always block, ideally once per frame.
-    
-    // SPRITE (Left Arrow) LOGIC
-
-    // SPRITE 2 (Right Arrow): put whatever you want sprite 2 to do here
-
-    // SPRITE 3 (Up Arrow): put whatever you want sprite 3 to do here
-
-=======
     logic [9:0] x0 = LEFT_X,  y0 = 10'd50;
     logic [9:0] x1 = UP_X,    y1 = 10'd50;
     logic [9:0] x2 = DOWN_X,  y2 = 10'd50;
     logic [9:0] x3 = RIGHT_X, y3 = 10'd50;
     localparam N = 91;
->>>>>>> e5b542d6bd29c660f3b3c3f10aac4a845fbb14f9
 
     // INTERACTION LOGIC:
     wire        beat;
@@ -63,13 +46,15 @@ module sprite_renderer(
         .hs0(hs0), .hs1(hs1), .hs2(hs2)
     );
 
+
+
     // Finding new attributes of the next arrow
     // TO BE CHANGED PLS LEAVE ALONE FOR NOW :)
-    logic [9:0] new_arr_x;
-    logic new_arrow; // Get this from arrow generation
+    logic [9:0] new_arr_x; // X position of new arrow
+    logic new_arrow; // Get this from arrow generation (1 = draw new arrow, 0 = no new arrow to draw)
     logic 
     always_comb begin
-        case(new_arr_dir):
+        case(new_arr_dir): // new_arr_dir comes from arrow generation
             4'b1000: new_arr_x = LEFT_X;
             4'b0100: new_arr_x = UP_X;
             4'b0010: new_arr_x = DOWN_X;
@@ -77,9 +62,10 @@ module sprite_renderer(
             default: new_arr_x = LEFT_X;
         endcase
     end
-    logic draw_moving;
-    logic [3:0] arr_to_draw;
-    logic [$clog2(W)-1:0] arr_col, arr_row;
+    // Logic variables to define if the current pixel should be an arrow, and if so, what color to draw
+    logic draw_moving_arr; // 1 if the current pixel should be a moving arrow, 0  if not
+    logic [3:0] arr_id_td; // td = to draw
+    logic [$clog2(W)-1:0] arr_col_td, arr_row_td; // portion of arrow image that needs to be drawn
     sprite_pool moving_arrows(
         .clk(clk), .rst(arr_rst), .frame_tick(~video_active), 
         .spawn_req(new_arrow), .spawn_x(new_arr_x), .spawn_id(new_arr_dir),
@@ -87,6 +73,8 @@ module sprite_renderer(
         .hit_u(arr_col), .hit_v(arr_row)
     );
     // ENDING TO BE CHANGED
+
+
     // Sprite memories (IIRRGGBB, 8464 entries each, row-major)
     logic [7:0] mem0 [0:W*H-1];
     logic [7:0] mem1 [0:W*H-1];
