@@ -1,4 +1,4 @@
-timestamp: "11204922688"
+timestamp: "12143248036"
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
@@ -13,14 +13,14 @@ verbosity {
   pnr: false
 }
 environment {
-  platform_id: "windows-amd64"
-  is_windows: true
+  platform_id: "darwin-arm64"
+  is_windows: false
   terminal_mode: FORCE_TERMINAL
   theme_name: "light"
-  yosys_path: "C:\\Users\\chloe\\.apio\\packages\\oss-cad-suite\\share\\yosys"
-  trellis_path: "C:\\Users\\chloe\\.apio\\packages\\oss-cad-suite\\share\\trellis"
-  scons_shell_id: "cmd"
-  xilinx_prjxray_db_path: "C:\\Users\\chloe\\.apio\\packages\\openxc7\\share\\nextpnr\\external\\prjxray-db"
+  yosys_path: "/Users/henryalmoney/.apio/packages/oss-cad-suite/share/yosys"
+  trellis_path: "/Users/henryalmoney/.apio/packages/oss-cad-suite/share/trellis"
+  scons_shell_id: "zsh"
+  xilinx_prjxray_db_path: "/Users/henryalmoney/.apio/packages/openxc7/share/nextpnr/external/prjxray-db"
 }
 apio_env_params {
   env_name: "default"
