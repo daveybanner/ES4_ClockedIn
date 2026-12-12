@@ -52,7 +52,7 @@ module sprite_renderer(
     // TO BE CHANGED PLS LEAVE ALONE FOR NOW :)
     logic [9:0] new_arr_x; // X position of new arrow
     logic new_arrow; // Get this from arrow generation (1 = draw new arrow, 0 = no new arrow to draw)
-    logic 
+    
     always_comb begin
         case(new_arr_dir): // new_arr_dir comes from arrow generation
             4'b1000: new_arr_x = LEFT_X;

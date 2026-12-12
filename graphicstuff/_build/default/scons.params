@@ -1,4 +1,4 @@
-timestamp: "11204922688"
+timestamp: "12142907663"
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
@@ -10,6 +10,8 @@ fpga_info {
   }
 }
 verbosity {
+  all: false
+  synth: false
   pnr: false
 }
 environment {
