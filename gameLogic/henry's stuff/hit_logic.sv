@@ -29,14 +29,18 @@ module hit_logic (
 
   // timing windows (shifts instead of dividing)
   logic [25:0] full_win, half_win;
+  // shifts period by 3 bits whcih divides by 8
   assign full_win = period >> 3;
+  // shifts period by 2 bits to divide it by 4
   assign half_win = period >> 2;
 
-  logic        late;
-  logic [25:0] distance;               // cycles away from the nearest beat
+  // late = 1 just after a beat, late = 0 before next beat
+  logic late;
+  logic [25:0] distance;
   assign late = (count < (period >> 1));
   assign distance = late ? count : (period - count);
 
+  // clears outputs at the start of every cycle
   always_ff @(posedge clk) begin
     player_prev <= player;
     full <= 1'b0;
@@ -49,22 +53,26 @@ module hit_logic (
       prev_arrow <= correct_arrow;
       prev_done  <= curr_done || (correct_arrow == 4'b0000);
       curr_done  <= 1'b0;
-    end else begin
+    end 
+    else begin
       count <= count + 26'd1;
 
-      // late press for the arrow whose beat just passed
+      // if in first half of beat, prev arrow hasn't been scored, and the 
+      // button pressed is correct, then picks the score from how late it was
       if (late && !prev_done && pressed == prev_arrow) begin
         prev_done <= 1'b1;
         if (distance < full_win)      full <= 1'b1;
         else if (distance < half_win) half <= 1'b1;
         else                      miss <= 1'b1;
 
-      // late window closed and the arrow was never hit
+      // too late, gets marked as a miss
       end else if (late && !prev_done && count >= half_win) begin
         prev_done <= 1'b1;
         miss      <= 1'b1;
 
-      // early press for the arrow coming up on the next beat
+      // in the second half of beat, counting for the next arrow. Only works if 
+      // upcoming arrow hasn't been scored, there is an arrow, correct button 
+      // was pressed, and if within a half win.
       end else if (!late && !curr_done && correct_arrow != 4'b0000
                    && pressed == correct_arrow && distance < half_win) begin
         curr_done <= 1'b1;
