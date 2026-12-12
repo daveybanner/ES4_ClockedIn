@@ -1,11 +1,13 @@
 module menu_logic (
-    input  logic clk,
+input  logic clk,
     input  logic reset,
     input  logic [3:0] player, // 1000 left, 0100 up, 0010 down, 0001 right
     input  logic game_over,  // high when the song ends, go back to menu
     output logic [1:0] difficulty,  // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
     output logic [1:0] song,        // 0-3
-    output logic [1:0] start_game   // states
+    output logic start_game,  // high while the game is running
+    output logic [1:0] game_state  // 0 = difficulty menu, 1 = song menu, 2 = playing
+
 );
 
     typedef enum logic [1:0] {
@@ -64,5 +66,5 @@ module menu_logic (
 
     assign start_game = (state == PLAYING);
     assign game_state = state;
-    
+
 endmodule

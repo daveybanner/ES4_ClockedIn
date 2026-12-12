@@ -1,8 +1,3 @@
-
-// top.sv
-// LED test version: shows the game's outputs on LEDs.
-// When the VGA renderer is ready, connect it to the game outputs instead.
- 
 module top (
     input  logic       btn_left,
     input  logic       btn_up,
@@ -13,9 +8,7 @@ module top (
     output logic [1:0] led_difficulty, // 00 easy, 01 medium, 10 hard
     output logic [1:0] led_song,       // 00-11
     output logic [3:0] led_arrow,      // arrow to press: left, up, down, right
-    output logic       led_beat,       // flips on every beat
-    output logic [2:0] led_result,     // last arrow: 100 full, 010 half, 001 miss
-    output logic [3:0] led_combo       // low 4 bits of combo
+    //output logic [2:0] led_result,     // last arrow: 100 full, 010 half, 001 miss
 );
     logic clk;
     clock u_clock (.clk(clk));
