@@ -1,6 +1,7 @@
 module beat_counter (
   input  logic clk,
-  input  logic [1:0]  bpm, // picks the beat, binary encoding shown below
+  input  logic restart,
+  input  logic [1:0]  bpm,
   output logic beat,
   output logic [25:0] period   // clock cycles per beat
 );
@@ -15,11 +16,9 @@ module beat_counter (
       default: period = 26'd17_770_588;  //  85 BPM
     endcase
   end
-
-  // if beat is high, this is last cycle of beat so count restarts for next beat
-  // else, count is added so the beat is 1 for one clock cycle
+ 
   always_ff @(posedge clk) begin
-    if (count >= period - 26'd1) begin
+    if (restart || count >= period - 26'd1) begin
       count <= 26'd0;
       beat  <= 1'b1;
     end else begin
