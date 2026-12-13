@@ -30,6 +30,7 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
+<<<<<<< HEAD
     logic [9:0] speed_fp;                  // 1/256ths of a pixel per frame
     always @*
         case (bpm)
@@ -38,6 +39,21 @@ module sprite_renderer(
             default: speed_fp = 10'd850;   //  85 BPM: 3.388 px/frame
         endcase
     wire signed [19:0] speed_s = {10'd0, speed_fp};
+=======
+<<<<<<< HEAD:graphicstuff/sprite_renderer.sv
+    // ---------------- Scrolling arrows: one slot per column ----------------
+    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+    localparam [5:0] SPAWN_FRAMES = 7'd59;        // a spawn every 60 frames
+
+    wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
+
+    logic [3:0]          act    = 4'b0000;        // is this column's arrow alive
+    logic signed [11:0]  my [0:3];                // top y of each arrow (signed: can go off the top)
+    logic [5:0]          frame_cnt = 7'd0;
+    logic [1:0]          next_col  = 2'd0;
+=======
+    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+>>>>>>> 9dd73063c7dd8f5b3867188fd91f7a4b71264501
     localparam NS = 8;
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
@@ -48,6 +64,7 @@ module sprite_renderer(
     always @*
         for (int i = 0; i < NS; i++) my[i] = my_fp[i][19:8];
     logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
+>>>>>>> dfbbf46dd0499d5edf26775cde5f2d34ea483f3b:ACTUAL_CODE/graphicstuff/sprite_renderer.sv
 
     initial
         for (int i = 0; i < NS; i++) begin
@@ -113,6 +130,16 @@ module sprite_renderer(
                 end
             end
 
+<<<<<<< HEAD:graphicstuff/sprite_renderer.sv
+            // spawn: starts just below the screen in the next column
+            if (frame_cnt == SPAWN_FRAMES) begin
+                frame_cnt <= 7'd0;
+                act[next_col] <= 1'b1;
+                my[next_col]  <= 12'sd480;
+                next_col      <= next_col + 2'd1;
+            end else
+                frame_cnt <= frame_cnt + 7'd1;
+=======
             // spawn the next beat's arrow in a free slot
             if (spawn_pending) begin
                 spawn_pending <= 1'b0;
@@ -122,6 +149,7 @@ module sprite_renderer(
                     col[free_idx]   <= pending_col;
                 end
             end
+>>>>>>> dfbbf46dd0499d5edf26775cde5f2d34ea483f3b:ACTUAL_CODE/graphicstuff/sprite_renderer.sv
         end
 
         // grab the arrow on the beat itself, in case it changes before the
