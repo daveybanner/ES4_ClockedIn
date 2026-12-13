@@ -57,9 +57,14 @@ module game (
         .period(period), .full(full), .half(half), .miss(miss)
     );
 
+    // score only resets when a new game starts
+    logic start_prev = 1'b0;
+    always_ff @(posedge clk) start_prev <= start_game;
+
     // score stays at 0 while in the menu
     score_counter u_score (
-        .clk(clk), .new_game(!start_game), .full(full), .half(half), .miss(miss),
+        .clk(clk), .new_game(start_game && !start_prev), 
+        .full(full), .half(half), .miss(miss),
         .score(score), .combo(combo)
     );
 
