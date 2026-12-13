@@ -28,7 +28,6 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
-    // ---------------- Scrolling arrows: one slot per column ----------------
     localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
     localparam NS = 8;
 
