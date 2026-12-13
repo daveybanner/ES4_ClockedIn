@@ -11,6 +11,7 @@ input  logic clk,
 );
 
     typedef enum logic [1:0] {
+        MAIN_MENU
         DIFF_SELECT,
         SONG_SELECT,
         PLAYING
@@ -45,10 +46,14 @@ input  logic clk,
             player_prev <= player;
 
         case (state)
+            MAIN_MENU: begin
+                if (right_p) state <= DIFF_SELECT;
+            end
             DIFF_SELECT: begin
                 if (down_p && difficulty != 2) difficulty <= difficulty + 1;
                 if (up_p  && difficulty != 0) difficulty <= difficulty - 1;
                 if (right_p) state <= SONG_SELECT;
+                if (left_p) state <= SONG_SELECT
             end
 
             SONG_SELECT: begin
@@ -58,10 +63,11 @@ input  logic clk,
                 if (left_p) state <= DIFF_SELECT
             end
 
-            PLAYING:
-                if (game_over) state <= DIFF_SELECT;
-
-            default: state <= DIFF_SELECT;
+            PLAYING: begin
+                if (game_over) state <= MAIN_MENU;
+            end
+            
+            default: state <= MAIN_MENU;
         endcase
         end
     end
