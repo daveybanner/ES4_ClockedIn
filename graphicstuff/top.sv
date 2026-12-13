@@ -41,14 +41,13 @@ module top (
     logic active;
     assign active = (col < 10'd640) && (row < 10'd480);
 
-
     sprite_renderer sprites (
-        .clk(pix_clk), 
-        .x(col), .y(row), 
+        .clk(pix_clk),
+        .x(col), .y(row),
         .video_active(active),
-        .vga_r(vga_r), 
-        .vga_g(vga_g), 
-        .vga_b(vga_b)
+        .vga_r(r),
+        .vga_g(g),
+        .vga_b(b)
     );
      
     /* 
