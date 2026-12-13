@@ -13,15 +13,16 @@ beat_strt_out = Pin(6, Pin.OUT)
 
 # Global Variables
 MAX_SONGS = 4
-hard_songs = ["song0", "song0", "song0", "song0"]
-medium_songs = ["song0", "song0", "song0", "song0"]
-easy_songs = ["song0", "song0", "song0", "song0"]
+hard_songs = ["Bad Romance", "Don't Stop 'Til You Get Enough", "Stateside", "TikTok"]
+medium_songs = ["Crazy in Love", "I want it that way", "Pill in Ibiza", "Unwritten"]
+easy_songs = ["Bad Blood", "BlindingLights", "ByeByeBye", "Umbrella"]
 
 def bin_to_dec (two_bit_in):
     result = (2 * two_bit_in[1].value() + two_bit_in[0].value())
     return result
 
 while True:
+    beat_strt_out.off()
     # Wait for FPGA to trigger start condition
     while True:
         if FPGA_start.value():
@@ -30,9 +31,9 @@ while True:
     # Randomly select song from selected difficulty
     song_index = bin_to_dec(songs_in)
     selected_song = ""
-    if diff_in[1].value():
+    if diff_in[0].value() == 1:
         selected_song = hard_songs[song_index]
-    elif diff_in[0].value():
+    elif diff_in[1].value() == 1:
         selected_song = medium_songs[song_index]
     else:
         selected_song = easy_songs[song_index]
@@ -44,7 +45,7 @@ while True:
     time.sleep(5)
     
     # Give FPGA signal to start
-    beat_strt_out = True
+    beat_strt_out.on()
 
     # Start listening for Laptop input
     poll_obj = select.poll()
