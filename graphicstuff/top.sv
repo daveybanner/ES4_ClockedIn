@@ -58,7 +58,7 @@ module top (
     logic [25:0] period;
 
     beat_counter u_beat (
-        .clk(pix_clk), .restart(1'b0), .bpm(2'd0),
+        .clk(pix_clk), .restart(1'b0), .bpm(2'd2),
         .beat(beat), .period(period)
     );
 

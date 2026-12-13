@@ -29,8 +29,8 @@ module sprite_renderer(
     end
 
     // ---------------- Scrolling arrows: one slot per column ----------------
-    localparam signed [11:0] SPEED = 12'sd8;      // pixels per frame
-    localparam NS = 4;
+    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+    localparam NS = 8;
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
@@ -74,15 +74,15 @@ module sprite_renderer(
         endcase
 
     // lowest-numbered free slot
-    logic [1:0] free_idx;
+    logic [2:0] free_idx;
     logic       have_free;
     always @* begin
         have_free = 1'b0;
-        free_idx  = 2'd0;
+        free_idx = 3'd0;
         for (int i = NS - 1; i >= 0; i--)
             if (!act[i]) begin
                 have_free = 1'b1;
-                free_idx  = i[1:0];
+                free_idx  = i[2:0];
             end
     end
 
