@@ -27,14 +27,14 @@ module sprite_renderer(
     end
 
     // ---------------- Scrolling arrows: one slot per column ----------------
-    localparam signed [11:0] SPEED = 12'sd8;      // pixels per frame
-    localparam [5:0] SPAWN_FRAMES = 7'd119;        // a spawn every 60 frames
+    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+    localparam [5:0] SPAWN_FRAMES = 7'd59;        // a spawn every 60 frames
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
     logic [3:0]          act    = 4'b0000;        // is this column's arrow alive
     logic signed [11:0]  my [0:3];                // top y of each arrow (signed: can go off the top)
-    logic [5:0]          frame_cnt = 6'd0;
+    logic [5:0]          frame_cnt = 7'd0;
     logic [1:0]          next_col  = 2'd0;
 
     initial begin
@@ -54,12 +54,12 @@ module sprite_renderer(
 
             // spawn: starts just below the screen in the next column
             if (frame_cnt == SPAWN_FRAMES) begin
-                frame_cnt <= 6'd0;
+                frame_cnt <= 7'd0;
                 act[next_col] <= 1'b1;
                 my[next_col]  <= 12'sd480;
                 next_col      <= next_col + 2'd1;
             end else
-                frame_cnt <= frame_cnt + 6'd1;
+                frame_cnt <= frame_cnt + 7'd1;
         end
     end
 
