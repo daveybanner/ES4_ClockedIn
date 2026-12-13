@@ -1,5 +1,6 @@
 module top (
     input  wire clk,
+    input logic btn_start, //testing purposes
     output logic [1:0] vga_r, vga_g, vga_b,
     output logic hsync, vsync,
     output logic pll_test
@@ -61,19 +62,27 @@ module top (
         .beat(beat), .period(period)
     );
 
-    logic [24:0] warmup = 25'd0;
-    always_ff @(posedge pix_clk)
-        if (!warmup[24]) warmup <= warmup + 25'd1;
 
     logic       start;
     logic [3:0] correct_arrow;   // 1000 left, 0100 up, 0010 down, 0001 right
-    assign start = warmup[24];
 
     ramtopandrandom u_arrows (
         .clk(pix_clk), .diff(1'b1), .start(start), .beat(beat),
         .outputarrows(correct_arrow)
     );
     
+    logic btn_s0 = 1'b0, btn_s1 = 1'b0;
+    logic start  = 1'b0;
+
+    always_ff @(posedge pix_clk) begin
+        btn_s0 <= btn_start;
+        btn_s1 <= btn_s0;
+        if (btn_s1) start <= 1'b1;
+    end
+
+
+
+
     /*
     
     
