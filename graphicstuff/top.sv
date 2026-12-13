@@ -71,7 +71,6 @@ module top (
     );
     
     logic btn_s0 = 1'b0, btn_s1 = 1'b0;
-    logic start  = 1'b0;
 
     always_ff @(posedge pix_clk) begin
         btn_s0 <= btn_start;
