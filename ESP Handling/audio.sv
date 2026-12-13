@@ -18,7 +18,7 @@ module audio (
     end
 
     always_ff @(posedge clk) begin
-        start_playing <= (game_state == 2'd2);
+        start_playing <= (game_state == 2'd3);
         song_sel      <= song;
         diff_out      <= difficulty;
     end

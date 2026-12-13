@@ -60,7 +60,7 @@ module testing_top (
 
     menu_logic u_menu (
         .clk(pix_clk), .reset(1'b0), .player(player),
-        .game_over(game_state == 2'd2),   // no game yet: go straight back to the menu
+        .game_over(game_state == 2'd3),   // no game yet: go straight back to the menu
         .difficulty(difficulty), .song(song),
         .start_game(start_game), .game_state(game_state)
     );

@@ -67,7 +67,7 @@ module graphics (
     // spriterend columns are left, down, up, right
     // correct_arrow is 1000 left, 0100 up, 0010 down, 0001 right
     logic [3:0] move_en;
-    assign move_en = (game_state == 2'd2)
+    assign move_en = (game_state == 2'd3)
                    ? {correct_arrow[0], correct_arrow[2], correct_arrow[1], correct_arrow[3]}
                    : 4'b0000;
 
@@ -106,7 +106,7 @@ module graphics (
     logic [3:0] hs_pipe = 4'hF, vs_pipe = 4'hF;
 
     always_ff @(posedge clk) begin
-        if (state_d3 == 2'd2) begin
+        if (state_d3 == 2'd3) begin
             vga_r <= play_r;  vga_g <= play_g;  vga_b <= play_b;
         end else begin
             {vga_r, vga_g, vga_b} <= menu_d3;   // already black outside the screen
