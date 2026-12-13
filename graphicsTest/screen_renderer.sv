@@ -5,6 +5,8 @@ module screen_renderer(
     input  logic [1:0] game_state,  // 0 = difficulty menu, 1 = song menu
     input  logic [1:0] diff,        // 0 easy, 1 medium, 2 hard
     input  logic [1:0] song,        // 0-3
+    input  logic [15:0] score,      // last game's score
+    input  logic [15:0] hs0, hs1, hs2,  // high scores 1), 2), 3)
     output logic [1:0] vga_r, vga_g, vga_b
 );
 
@@ -57,7 +59,7 @@ module screen_renderer(
         endcase
     end
 
-        // pick the arrow's y for the selected option
+    // pick the arrow's y for the selected option
     logic [9:0] iy;
     always @* begin
         case (cursor)
@@ -124,11 +126,22 @@ module screen_renderer(
 
     wire px_on = lsb_d ? word[0] : word[1];
 
+    // ---- scores on the title screen (score_display also takes 1 cycle) ----
+    logic score_on, hs0_on, hs1_on, hs2_on;
+    score_display #(.X0(10'd102), .Y0(10'd376)) d_score (.clk(clk), .x(x), .y(y), .value(score), .on(score_on));
+    score_display #(.X0(10'd432), .Y0(10'd326)) d_hs0   (.clk(clk), .x(x), .y(y), .value(hs0),   .on(hs0_on));
+    score_display #(.X0(10'd432), .Y0(10'd382)) d_hs1   (.clk(clk), .x(x), .y(y), .value(hs1),   .on(hs1_on));
+    score_display #(.X0(10'd432), .Y0(10'd438)) d_hs2   (.clk(clk), .x(x), .y(y), .value(hs2),   .on(hs2_on));
+
+    logic title_d;
+    always @(posedge clk) title_d <= (screen == 3'd0);
+    wire digit_on = title_d && (score_on || hs0_on || hs1_on || hs2_on);
+
     logic [5:0] rgb;
     always @* begin
         if (!va_d)        rgb = 6'b000000;
         else if (ind_d)   rgb = IND_COLOR;
-        else if (px_on)   rgb = FG;
+        else if (px_on || digit_on) rgb = FG;
         else              rgb = BG;
     end
 

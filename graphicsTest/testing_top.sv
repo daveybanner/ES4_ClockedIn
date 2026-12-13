@@ -73,7 +73,8 @@ module testing_top (
         .game_state(game_state),
         .diff(difficulty),
         .song(song),
-        .vga_r(r), .vga_g(g), .vga_b(b)
+        .vga_r(r), .vga_g(g), .vga_b(b),
+        .score(16'h0485), .hs0(16'h5230), .hs1(16'h1975), .hs2(16'h0485)
     );
 
 
