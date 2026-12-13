@@ -4,7 +4,7 @@
 // during gameplay (start == 1).
 
 module ramtopandrandom (
-    input  logic       diff,
+    input  logic       diff,        // Enables rejection of repeated answers
     input  logic       start,
     input  logic       beat,        // Registered 1-cycle pulse from beat_counter (posedge clk domain)
     input  logic       clk,
