@@ -1,7 +1,8 @@
-timestamp: "13163055012"
-fpga_definition {
-  arch: ice40
-  vendor_part: "ICE40UP5K-SG48"
+timestamp: "13160109039"
+arch: ice40
+fpga_info {
+  fpga_id: "ice40up5k-sg48"
+  part_num: "ICE40UP5K-SG48"
   size: "5k"
   ice40_params {
     nextpnr_type: "up5k"
