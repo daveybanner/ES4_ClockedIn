@@ -14,15 +14,15 @@ module screen_renderer(
     always @* begin
         case (game_state)
             2'd0: begin 
-                screen = 3'd4;                
+                screen = 3'd0;
                 cursor = 2'd0; 
             end
             2'd1: begin
-                screen = 3'd0;
+                screen = 3'd1;
                 cursor = diff;
             end
             default: begin 
-                screen = {1'b0, diff} + 3'd1;
+                screen = {1'b0, diff} + 3'd2;
                 cursor = song; 
             end
         endcase
@@ -42,25 +42,17 @@ module screen_renderer(
     logic [2:0] nopt;
     always @* begin
         case (screen)
-            3'd0: begin  // start screen
+            3'd0: begin  // title / main menu: no arrow
+                ix = 10'd0;   nopt = 3'd0;
+                oy0 = 10'd0; oy1 = 10'd0; oy2 = 10'd0; oy3 = 10'd0;
+            end
+            3'd1: begin  // select difficulty
                 ix = 10'd48; nopt = 3'd3;
                 oy0 = 10'd160; oy1 = 10'd280; oy2 = 10'd400; oy3 = 10'd0;
             end
-            3'd1: begin  // easy songs
-                ix = 10'd24;  nopt = 3'd4;
-                oy0 = 10'd160; oy1 = 10'd280; oy2 = 10'd400; oy3 = 10'd0;
-            end
-            3'd2: begin  // medium songs
+            default: begin  // 85 / 100 / 120 BPM song lists (screens 2, 3, 4)
                 ix = 10'd24;  nopt = 3'd4;
                 oy0 = 10'd120; oy1 = 10'd205; oy2 = 10'd290; oy3 = 10'd375;
-            end
-            3'd3: begin  // hard songs
-                ix = 10'd24;  nopt = 3'd4;
-                oy0 = 10'd120; oy1 = 10'd205; oy2 = 10'd290; oy3 = 10'd375;
-            end
-            default: begin 
-                ix = 10'd0;   nopt = 3'd0;
-                oy0 = 10'd0; oy1 = 10'd0; oy2 = 10'd0; oy3 = 10'd0;
             end
         endcase
     end
