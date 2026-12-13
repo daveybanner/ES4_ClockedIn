@@ -50,6 +50,7 @@ module graphics (
         .clk(clk), .x(col), .y(row), .video_active(active),
         .beat(beat && playing),
         .correct_arrow(spawn_arrow),     // (sprite_renderer's name for it)
+        .bpm(difficulty),                // arrow speed depends on the BPM
         .vga_r(play_r), .vga_g(play_g), .vga_b(play_b)
     );
 

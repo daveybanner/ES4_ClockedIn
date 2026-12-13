@@ -5,6 +5,7 @@ module sprite_renderer(
     input wire beat,
     input wire [3:0] correct_arrow,
     input wire [15:0] score,
+    input wire [1:0] bpm,
     output logic [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
@@ -29,18 +30,28 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
-    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+    logic [9:0] speed_fp;                  // 1/256ths of a pixel per frame
+    always @*
+        case (bpm)
+                2'd1:    speed_fp = 10'd1000;   // 100 BPM: 2.989 px/frame
+                2'd2:    speed_fp = 10'd900;   // 120 BPM
+            default: speed_fp = 10'd850;   //  85 BPM: 3.388 px/frame
+        endcase
+    wire signed [19:0] speed_s = {10'd0, speed_fp};
     localparam NS = 8;
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
     logic [NS-1:0]       act = '0;                // is this slot's arrow alive
-    logic signed [11:0]  my  [0:NS-1];            // top y of each arrow (signed: can go off the top)
+    logic signed [19:0] my_fp [0:NS-1];    // position × 256 (8 fraction bits)
+    logic signed [11:0] my    [0:NS-1];    // whole pixels, used for drawing
+    always @*
+        for (int i = 0; i < NS; i++) my[i] = my_fp[i][19:8];
     logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
 
     initial
         for (int i = 0; i < NS; i++) begin
-            my[i]  = 12'sd480;
+            my_fp[i] = 20'sd480 <<< 8;
             col[i] = 2'd0;
         end
 
@@ -86,16 +97,18 @@ module sprite_renderer(
             end
     end
 
-    // beat is only 1 clock cycle long, so remember it until the next frame
-    logic spawn_pending = 1'b0;
+    // beat is only 1 clock cycle long, so remember it (and which arrow it
+    // was) until the next frame
+    logic       spawn_pending = 1'b0;
+    logic [1:0] pending_col   = 2'd0;
 
     always @(posedge clk) begin
         if (frame_tick) begin
             // move and retire
             for (int i = 0; i < NS; i++) begin
                 if (act[i]) begin
-                    my[i] <= my[i] - SPEED;
-                    if (my[i] - SPEED <= -12'sd92)    // fully off the top
+                    my_fp[i] <= my_fp[i] - speed_s;
+                    if (my_fp[i] - speed_s <= -(20'sd92 <<< 8))    // fully off the top
                         act[i] <= 1'b0;
                 end
             end
@@ -103,15 +116,20 @@ module sprite_renderer(
             // spawn the next beat's arrow in a free slot
             if (spawn_pending) begin
                 spawn_pending <= 1'b0;
-                if (have_free && correct_arrow != 4'b0000) begin
-                    act[free_idx] <= 1'b1;
-                    my[free_idx]  <= 12'sd480;
-                    col[free_idx] <= spawn_col;
+                if (have_free) begin
+                    act[free_idx]   <= 1'b1;
+                    my_fp[free_idx] <= 20'sd480 <<< 8;
+                    col[free_idx]   <= pending_col;
                 end
             end
         end
 
-        if (beat) spawn_pending <= 1'b1;   // last, so it wins over the clear above
+        // grab the arrow on the beat itself, in case it changes before the
+        // next frame; last, so it wins over the clear above
+        if (beat && correct_arrow != 4'b0000) begin
+            spawn_pending <= 1'b1;
+            pending_col   <= spawn_col;
+        end
     end
 
     // ---------------- Which scrolling arrow is under this pixel ----------------
