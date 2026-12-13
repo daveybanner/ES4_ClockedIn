@@ -1,16 +1,16 @@
 module highscores (
   input logic clk,
   input logic save, // pulse at game over
-  input logic [19:0] new_score,
-  output logic [19:0] hs0, // highest score
-  output logic [19:0] hs1,
-  output logic [19:0] hs2
+  input logic [15:0] new_score,
+  output logic [15:0] hs0, // highest score
+  output logic [15:0] hs1,
+  output logic [15:0] hs2
 );
   // high scores are initially 0
   initial begin
-    hs0 = 20'd0;
-    hs1 = 20'd0;
-    hs2 = 20'd0;
+    hs0 = 16'd0;
+    hs1 = 16'd0;
+    hs2 = 16'd0;
   end
  
   always_ff @(posedge clk)
