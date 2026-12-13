@@ -18,8 +18,8 @@ module game (
 
     // numbers to display
     output logic [15:0] score,
-    output logic [7:0]  combo,
-    output logic [15:0] hs0,           // highest score
+    //output logic [7:0]  combo,
+    output logic [15:0] hs0,
     output logic [15:0] hs1,
     output logic [15:0] hs2
 );
