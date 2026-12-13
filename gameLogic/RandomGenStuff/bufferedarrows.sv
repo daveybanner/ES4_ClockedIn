@@ -1,11 +1,9 @@
 module bufferedarrows (
     input  logic [3:0] inputarrows, //Take the output arrow from ramtop
+    input  logic [1:0] bmp,
     input  logic       beat,        // Registered 1-cycle pulse from beat_counter (posedge clk domain)
     input  logic       clk,
-    output logic [3:0] output1,
-    output logic [3:0] output2,
-    output logic [3:0] output3,
-    output logic [3:0] output4
+    output logic [3:0] correctarrow
 );
 
 logic [2:0] counter = 0;
@@ -19,6 +17,16 @@ always_ff @(posedge clk) {
         output4 <= output3;
     end
 }
+
+always_comb begin
+    case(bmp)
+    00: correctarrow = output2; //85
+    01: correctarrow = output3; //100
+    10: correctarrow = output4; //120
+    defaultcase corretarrow = inputarrows;
+    endcase
+
+end
 
 
 endmodule
