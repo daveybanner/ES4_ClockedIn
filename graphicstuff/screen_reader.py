@@ -1,6 +1,6 @@
 from PIL import Image
 
-FILES = ["Difficulty_Screen.png", "85_BPM_screen.png", "100_BPM_screen.png", "120_BPM_screen.png"]   # order = screen number
+FILES = ["main_menu.png", "Difficulty_Screen.png", "85_BPM_screen.png", "100_BPM_screen.png", "120_BPM_screen.png"]   # order = screen number
 OUT = "screens.mem"
 W, H = 80, 60
 

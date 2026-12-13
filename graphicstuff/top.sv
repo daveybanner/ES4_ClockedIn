@@ -41,6 +41,7 @@ module top (
     logic active;
     assign active = (col < 10'd640) && (row < 10'd480);
 
+    /*
     sprite_renderer sprites (
         .clk(pix_clk),
         .x(col), .y(row),
@@ -49,19 +50,20 @@ module top (
         .vga_g(g),
         .vga_b(b)
     );
-     
-    /* 
+     */
+    
         // ---------- fixed screen for tuning ----------
-    logic [1:0] screen = 2'd3;   // 0=start 1=easy 2=medium 3=hard
-    logic [1:0] cursor = 2'd0;   // 0..2
+    logic [1:0] screen = 2'd0;   // 0=start 1=easy 2=medium 3=hard
+
 
     screen_renderer screens (
         .clk(pix_clk),
         .x(col), .y(row),
         .video_active(active),
-        .screen(screen),
-        .cursor(cursor),
+        .game_state(screen),
+        .diff(),
+        .song(),
         .vga_r(r), .vga_g(g), .vga_b(b)
     );
-*/
+
 endmodule
