@@ -25,6 +25,7 @@ module game (
 );
     logic        start_game, game_over;
     logic [25:0] period;
+    logic [1:0] = 00;
 
     // the arrows only start once the music does
     // (menu says "play" -> ESP starts the song -> 5 s later music_on goes high)
@@ -49,8 +50,12 @@ module game (
     // diff = 1 cuts down on repeated arrows (medium and hard)
     ramtopandrandom u_arrows (
         .clk(clk), .diff(difficulty != 2'd0), .start(playing), .beat(beat),
-        .outputarrows(correct_arrow)
+        .outputarrows(curr_arrow)
     );
+    bufferedarrows u_buffer (
+        .clk(clk), .beat(beat), .bmp(bmp), inputarrows(curr_arrow),
+        .correct_arrow(correct_arrow)
+    )
 
     hit_logic u_hit (
         .clk(clk), .player(player), .correct_arrow(correct_arrow), .beat(beat),
