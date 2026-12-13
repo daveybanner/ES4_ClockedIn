@@ -58,10 +58,9 @@ module top (
     logic [25:0] period;
 
     beat_counter u_beat (
-        .clk(pix_clk), .restart(1'b0), .bpm(2'd2),
+        .clk(pix_clk), .restart(1'b0), .bpm(2'd0),
         .beat(beat), .period(period)
     );
-
 
     logic       start;
     logic [3:0] correct_arrow;   // 1000 left, 0100 up, 0010 down, 0001 right
