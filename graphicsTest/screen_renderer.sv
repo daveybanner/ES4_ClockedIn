@@ -7,8 +7,6 @@ module screen_renderer(
     input  logic [1:0] song,        // 0-3
     output logic [1:0] vga_r, vga_g, vga_b
 );
-    // 1 = show arrows at every option on this screen (for tuning), 0 = only the selected one
-    localparam DEBUG_ALL = 1'b1;
 
     logic [1:0] screen, cursor;
     // if game_gate = 0, show diff_select screen, otherwise, show the song menu 
@@ -49,6 +47,18 @@ module screen_renderer(
             end
         endcase
     end
+
+        // pick the arrow's y for the selected option
+    logic [9:0] iy;
+    always @* begin
+        case (cursor)
+            2'd0:    iy = oy0;
+            2'd1:    iy = oy1;
+            2'd2:    iy = oy2;
+            default: iy = oy3;
+        endcase
+    end
+
 
     // ---- screen memory: 9600 words, each holds 2 pixels ----
     (* ram_style = "block" *) logic [1:0] mem [0:9599];
