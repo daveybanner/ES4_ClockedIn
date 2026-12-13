@@ -1,15 +1,15 @@
 module game (
     input  logic        clk,
-    input  logic [3:0]  player,        // 1000 left, 0100 up, 0010 down, 0001 right
+    input  logic [3:0]  player,
     input  logic        music_on,      // high while the song is playing (from audio)
 
     // which screen to draw
-    output logic [1:0]  game_state,    // 0 = difficulty menu, 1 = song menu, 2 = playing
-    output logic [1:0]  difficulty,    // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
-    output logic [1:0]  song,          // 0-3
+    output logic [1:0]  game_state,
+    output logic [1:0]  difficulty,
+    output logic [1:0]  song,
 
     // gameplay
-    output logic [3:0]  correct_arrow, // arrow the player should press (0000 = none)
+    output logic [3:0]  correct_arrow, // arrow the player should press
     output logic        beat,          // 1-cycle pulse at the end of each beat
     output logic [8:0]  beats_played,  // how far into the song
     output logic        full,          // 1-cycle pulses on each beat: how the last arrow went
