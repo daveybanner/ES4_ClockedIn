@@ -42,7 +42,7 @@ module sprite_pool #(
         for (int i = N-1; i >= 0; i--) begin   // lowest free index wins
             if (!spr[i].active) begin
                 have_free = 1'b1;
-                free_idx  = i[$clog2(N)-1:0];
+                free_idx  = i;
             end
         end
     end

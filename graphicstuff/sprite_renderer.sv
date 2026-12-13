@@ -26,65 +26,69 @@ module sprite_renderer(
         $readmemb("WORRA.mem", memM);
     end
 
-    // ---------------- Startup reset, frame tick, spawner ----------------
-    logic rst = 1'b1;
-    always @(posedge clk) rst <= 1'b0;
+       // ---------------- Scrolling arrows: one slot per column ----------------
+    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
+    localparam [5:0] SPAWN_FRAMES = 6'd59;        // a spawn every 60 frames
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
-    logic [5:0] frame_cnt = 6'd0;
-    logic [1:0] next_col  = 2'd0;
-    logic       spawn_req = 1'b0;
-    logic [3:0] spawn_id  = 4'd0;
-    logic [9:0] spawn_x;
+    logic [3:0]          act    = 4'b0000;        // is this column's arrow alive
+    logic signed [11:0]  my [0:3];                // top y of each arrow (signed: can go off the top)
+    logic [5:0]          frame_cnt = 6'd0;
+    logic [1:0]          next_col  = 2'd0;
+
+    initial begin
+        my[0] = 12'sd480; my[1] = 12'sd480; my[2] = 12'sd480; my[3] = 12'sd480;
+    end
 
     always @(posedge clk) begin
-        spawn_req <= 1'b0;
         if (frame_tick) begin
-            if (frame_cnt == 6'd59) begin          // every 60 frames
+            // move and retire
+            for (int i = 0; i < 4; i++) begin
+                if (act[i]) begin
+                    my[i] <= my[i] - SPEED;
+                    if (my[i] - SPEED <= -12'sd92)    // fully off the top
+                        act[i] <= 1'b0;
+                end
+            end
+
+            // spawn: starts just below the screen in the next column
+            if (frame_cnt == SPAWN_FRAMES) begin
                 frame_cnt <= 6'd0;
-                spawn_req <= 1'b1;
-                spawn_id  <= {2'b00, next_col};
-                next_col  <= next_col + 2'd1;
+                act[next_col] <= 1'b1;
+                my[next_col]  <= 12'sd480;
+                next_col      <= next_col + 2'd1;
             end else
                 frame_cnt <= frame_cnt + 6'd1;
         end
     end
 
+    // ---------------- Which scrolling arrow is under this pixel ----------------
+    wire signed [11:0] ys = {2'b00, y};
+
+    logic [3:0] min_;
     always @* begin
-        case (spawn_id[1:0])
-            2'd0:    spawn_x = CX0;
-            2'd1:    spawn_x = CX1;
-            2'd2:    spawn_x = CX2;
-            default: spawn_x = CX3;
-        endcase
+        min_[0] = act[0] && (x >= CX0) && (x < CX0 + W) && (ys >= my[0]) && (ys < my[0] + H);
+        min_[1] = act[1] && (x >= CX1) && (x < CX1 + W) && (ys >= my[1]) && (ys < my[1] + H);
+        min_[2] = act[2] && (x >= CX2) && (x < CX2 + W) && (ys >= my[2]) && (ys < my[2] + H);
+        min_[3] = act[3] && (x >= CX3) && (x < CX3 + W) && (ys >= my[3]) && (ys < my[3] + H);
     end
-
-    // ---------------- Moving arrows (pool) ----------------
-    logic       hit;
-    logic [3:0] hit_id;
-    logic [6:0] hit_u, hit_v;
-
-    sprite_pool #(.N(8)) moving_arrows (
-        .clk(clk), .rst(rst), .frame_tick(frame_tick),
-        .spawn_req(spawn_req), .spawn_x(spawn_x), .spawn_id(spawn_id),
-        .px(x), .py(y),
-        .hit(hit), .hit_id(hit_id), .hit_u(hit_u), .hit_v(hit_v)
-    );
 
     logic       m_act;
     logic [1:0] m_dir;
     logic [9:0] m_rx, m_ry;
+    wire  [11:0] dy0 = ys - my[0];
+    wire  [11:0] dy1 = ys - my[1];
+    wire  [11:0] dy2 = ys - my[2];
+    wire  [11:0] dy3 = ys - my[3];
+
     always @* begin
-        m_act = hit;
-        m_rx  = {3'b000, hit_u};
-        m_ry  = {3'b000, hit_v};
-        case (hit_id[1:0])
-            2'd0:    m_dir = DIR0;
-            2'd1:    m_dir = DIR1;
-            2'd2:    m_dir = DIR2;
-            default: m_dir = DIR3;
-        endcase
+        m_act = 1'b1; m_dir = 2'd0; m_rx = 10'd0; m_ry = 10'd0;
+        if      (min_[0]) begin m_dir = DIR0; m_rx = x - CX0; m_ry = dy0[9:0]; end
+        else if (min_[1]) begin m_dir = DIR1; m_rx = x - CX1; m_ry = dy1[9:0]; end
+        else if (min_[2]) begin m_dir = DIR2; m_rx = x - CX2; m_ry = dy2[9:0]; end
+        else if (min_[3]) begin m_dir = DIR3; m_rx = x - CX3; m_ry = dy3[9:0]; end
+        else m_act = 1'b0;
     end
 
     // ---------------- Stationary outline row (unchanged) ----------------
