@@ -23,7 +23,7 @@ always_comb begin
     00: correctarrow = output2; //85
     01: correctarrow = output3; //100
     10: correctarrow = output4; //120
-    defaultcase corretarrow = inputarrows;
+    defaultcase correctarrow = inputarrows;
     endcase
 
 end
