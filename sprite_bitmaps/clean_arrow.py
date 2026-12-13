@@ -13,7 +13,7 @@ def to_png():
     img.save("arrow.png")
 
 def to_mem():
-    img = Image.open("arrow.png").convert("RGB")
+    img = Image.open("ARROWWORRA.png").convert("RGB")
     def nearest(c):
         return min(COLORS, key=lambda k: sum((a - b) ** 2 for a, b in zip(COLORS[k], c)))
     with open("WORRA_new.mem", "w") as f:
