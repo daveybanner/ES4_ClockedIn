@@ -8,7 +8,7 @@ module sprite_renderer(
     localparam H = 92;
     localparam N = 92;                    // stored image size
 
-    localparam [9:0] CX0 = 10'd121, CX1 = 10'd223, CX2 = 10'd325, CX3 = 10'd427;
+    localparam [9:0] CX3 = 10'd121, CX2 = 10'd223, CX1 = 10'd325, CX0 = 10'd427;
     localparam [9:0] SY  = 10'd50;
 
     // 0=up 1=down 2=left 3=right
@@ -22,13 +22,13 @@ module sprite_renderer(
     (* ram_style = "block" *) logic [1:0] memS [0:N*N-1];
     (* ram_style = "block" *) logic [1:0] memM [0:N*N-1];
     initial begin
-        $readmemb("WORRA.mem", memS);
-        $readmemb("WORRA.mem", memM);
+        $readmemb("WORRA_new.mem", memS);
+        $readmemb("WORRA_new.mem", memM);
     end
 
-       // ---------------- Scrolling arrows: one slot per column ----------------
-    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
-    localparam [5:0] SPAWN_FRAMES = 6'd59;        // a spawn every 60 frames
+    // ---------------- Scrolling arrows: one slot per column ----------------
+    localparam signed [11:0] SPEED = 12'sd8;      // pixels per frame
+    localparam [5:0] SPAWN_FRAMES = 7'd119;        // a spawn every 60 frames
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
