@@ -1,19 +1,20 @@
 module game (
-    input  logic        clk,
-    input  logic        btn_left,
+    input  logic        clk,           // 25.125 MHz from the PLL
+    input  logic        btn_left,      // raw buttons from the pins
     input  logic        btn_up,
     input  logic        btn_down,
     input  logic        btn_right,
-    input  logic        music_on,
+   //input  logic        music_on,      // high while the song is playing (from the ESP)
 
     // menus
-    output logic [3:0]  player,
-    output logic [1:0]  game_state, // 0 = menu, 1 = diff, 2 = song, 3 = playing
-    output logic [1:0]  difficulty, // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
-    output logic [1:0]  song,
-    output logic        start_game,
+    output logic [3:0]  player,        // cleaned-up buttons: 1000 left, 0100 up, 0010 down, 0001 right
+    output logic [1:0]  game_state,    // 0 = main menu, 1 = difficulty, 2 = song, 3 = playing
+    output logic [1:0]  difficulty,    // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
+    output logic [1:0]  song,          // 0-3
+    output logic        start_game,    // high in the playing state (tell the ESP to play)
 
     // gameplay
+    output logic [3:0]  spawn_arrow,   // arrow to spawn at the bottom of the screen now
     output logic [3:0]  correct_arrow, // arrow to hit on the next beat (0000 = none)
     output logic        beat,          // 1-cycle pulse on each beat
     output logic [25:0] period,        // clock cycles per beat
@@ -36,6 +37,9 @@ module game (
         .player(player)
     );
 
+
+    logic music_on;
+    assign music_on = start_game; 
     // ---------------- menu ----------------
     logic game_over;
 
@@ -45,17 +49,16 @@ module game (
         .game_state(game_state)
     );
 
-    // ----------------  music ----------------
-    // menu says play -> ESP starts the song -> 5 s later music_on goes high
+    // ---------------- waiting for the music ----------------
+
     logic playing, music_prev = 1'b0, music_start, music_end;
     always_ff @(posedge clk) music_prev <= music_on;
 
     assign playing     = start_game && music_on;
     assign music_start = start_game &&  music_on && !music_prev;   // 1-cycle pulse
-    assign music_end   = start_game && !music_on &&  music_prev;   // 1-cycle pulse
+    assign music_end   = start_game && !music_on &&  music_prev;   // 1-cycle //pulse
 
-    // the game ends when the song ends
-    assign game_over = music_end;
+   assign game_over = music_end;
 
     // ---------------- beats ----------------
     // restart lines the beats up with the music
@@ -73,7 +76,13 @@ module game (
     // fills its memory with random arrows in the menus, plays one per beat
     ramtopandrandom u_arrows (
         .clk(clk), .diff(difficulty != 2'd0), .start(playing), .beat(beat),
-        .outputarrows(correct_arrow)
+        .outputarrows(spawn_arrow)
+    );
+
+    // arrows take 3 / 4 / 5 beats to reach the outline, so score a delayed copy
+    bufferedarrows u_buffer (
+        .inputarrows(spawn_arrow), .bpm(difficulty), .start(playing), .beat(beat),
+        .clk(clk), .correctarrow(correct_arrow)
     );
 
     // ---------------- hits and score ----------------

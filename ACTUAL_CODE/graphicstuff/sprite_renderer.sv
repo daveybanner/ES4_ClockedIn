@@ -4,6 +4,7 @@ module sprite_renderer(
     input  wire        video_active,
     input wire beat,
     input wire [3:0] correct_arrow,
+    input wire [15:0] score,
     output logic [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
@@ -198,6 +199,20 @@ module sprite_renderer(
         video_active_d <= va2;
     end
 
+
+    // ---------------- Score, top right ----------------
+    // score_display has 1 cycle of latency; the sprite pipeline has 3,
+    // so delay its output 2 more cycles to line up with video_active_d.
+    logic score_on, score_on1, score_on_d;
+    score_display #(.X0(10'd480), .Y0(10'd12)) d_score (
+        .clk(clk), .x(x), .y(y), .value(score), .on(score_on));
+
+    always @(posedge clk) begin
+        score_on1  <= score_on;
+        score_on_d <= score_on1;
+    end
+
+    
     // ---------------- Output mux ----------------
     wire [5:0] fillc = (m_dir_d == 2'd0 || m_dir_d == 2'd1) ? BLUE : RED;
  

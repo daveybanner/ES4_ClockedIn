@@ -13,13 +13,13 @@ module bufferedarrows (
     logic [3:0] output4 = 4'b0000;
 
 
-always_ff @{posedge clk} (
+always_ff @(posedge clk) begin
     // clear between games
     if (!start) begin
-        output1 = 4'b0000;
-        output2 = 4'b0000;
-        output3 = 4'b0000;
-        output4 = 4'b0000;
+        output1 <= 4'b0000;
+        output2 <= 4'b0000;
+        output3 <= 4'b0000;
+        output4 <= 4'b0000;
     end
     
     else if (beat) begin
@@ -29,16 +29,15 @@ always_ff @{posedge clk} (
         output3 <= output2;
         output4 <= output3;
     end
-)
+end
 
 always_comb begin
     case(bpm)
         2'b00: correctarrow = output2; //85
         2'b01: correctarrow = output3; //100
         2'b10: correctarrow = output4; //120
-    defaultcase correctarrow = inputarrows;
+    default: correctarrow = inputarrows;
     endcase
-
 end
 
 

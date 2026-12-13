@@ -1,4 +1,4 @@
-timestamp: "12181645031"
+timestamp: "13175226444"
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
@@ -27,5 +27,6 @@ environment {
 apio_env_params {
   env_name: "default"
   board_id: "upduino31"
-  top_module: "testing_top"
+  top_module: "top"
+  constraint_file: "realpins.pcf"
 }
