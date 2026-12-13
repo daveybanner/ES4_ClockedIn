@@ -28,9 +28,10 @@ input  logic clk,
 
     assign pressed = player & ~player_prev;
 
-    logic left_p, up_p, right_p;
+    logic left_p, up_p, down_p, right_p;
     assign left_p  = pressed[3];
     assign up_p    = pressed[2];
+    assign down_p  = pressed[1];
     assign right_p = pressed[0];
 
     // Menu state machine
@@ -45,15 +46,16 @@ input  logic clk,
 
         case (state)
             DIFF_SELECT: begin
-                if (right_p && difficulty != 2) difficulty <= difficulty + 1;
-                if (left_p  && difficulty != 0) difficulty <= difficulty - 1;
-                if (up_p) state <= SONG_SELECT;
+                if (down_p && difficulty != 2) difficulty <= difficulty + 1;
+                if (up_p  && difficulty != 0) difficulty <= difficulty - 1;
+                if (right_p) state <= SONG_SELECT;
             end
 
             SONG_SELECT: begin
-                if (right_p && song != 3) song  <= song + 1;
-                if (left_p && song != 0)  song  <= song - 1;
-                if (up_p) state <= PLAYING;
+                if (down_p && song != 3) song  <= song + 1;
+                if (up_p && song != 0)  song  <= song - 1;
+                if (right_p) state <= PLAYING;
+                if (left_p) state <= DIFF_SELECT
             end
 
             PLAYING:
