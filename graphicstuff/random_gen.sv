@@ -16,6 +16,20 @@ module random_gen (
     logic        repeat_match;
     logic        reject_repeat;
 
+    logic [31:0] captured_truncate;
+    logic [31:0] captured_weight;
+    logic start_d = 1'b0;
+
+    always_ff @(posedge clk) begin
+        start_d <= start;
+
+        if (start && !start_d) begin
+            captured_truncate <= truncate;
+            captured_weight   <= weight;
+        end
+    end
+
+    
     always_comb begin
         repeat_match  = (truncate[1:0] == curr_direction);
         reject_repeat = repeat_match;
