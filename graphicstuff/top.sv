@@ -48,9 +48,34 @@ module top (
         .video_active(active),
         .vga_r(r),
         .vga_g(g),
-        .vga_b(b)
+        .vga_b(b),
+        .beat(beat),
+        .correct_arrow(correct_arrow)
     );
-     /*
+    
+    logic beat;
+    logic [25:0] period;
+
+    beat_counter u_beat (
+        .clk(pix_clk), .restart(1'b0), .bpm(2'd2),
+        .beat(beat), .period(period)
+    );
+
+    logic [24:0] warmup = 25'd0;
+    always_ff @(posedge pix_clk)
+        if (!warmup[24]) warmup <= warmup + 25'd1;
+
+    logic       start;
+    logic [3:0] correct_arrow;   // 1000 left, 0100 up, 0010 down, 0001 right
+    assign start = warmup[24];
+
+    ramtopandrandom u_arrows (
+        .clk(pix_clk), .diff(1'b1), .start(start), .beat(beat),
+        .outputarrows(correct_arrow)
+    );
+    
+    /*
+    
     
         // ---------- fixed screen for tuning ----------
     logic [1:0] screen = 2'd0;   // 0=start 1=easy 2=medium 3=hard

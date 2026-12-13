@@ -2,6 +2,8 @@ module sprite_renderer(
     input  wire        clk,
     input  wire [9:0]  x, y,
     input  wire        video_active,
+    input wire beat,
+    input wire [3:0] correct_arrow,
     output logic [1:0] vga_r, vga_g, vga_b
 );
     localparam W = 92;
@@ -28,23 +30,69 @@ module sprite_renderer(
 
     // ---------------- Scrolling arrows: one slot per column ----------------
     localparam signed [11:0] SPEED = 12'sd8;      // pixels per frame
-    localparam [5:0] SPAWN_FRAMES = 7'd119;        // a spawn every 60 frames
+    localparam NS = 4;
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
-    logic [3:0]          act    = 4'b0000;        // is this column's arrow alive
-    logic signed [11:0]  my [0:3];                // top y of each arrow (signed: can go off the top)
-    logic [5:0]          frame_cnt = 6'd0;
-    logic [1:0]          next_col  = 2'd0;
+    logic [NS-1:0]       act = '0;                // is this slot's arrow alive
+    logic signed [11:0]  my  [0:NS-1];            // top y of each arrow (signed: can go off the top)
+    logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
 
-    initial begin
-        my[0] = 12'sd480; my[1] = 12'sd480; my[2] = 12'sd480; my[3] = 12'sd480;
+    initial
+        for (int i = 0; i < NS; i++) begin
+            my[i]  = 12'sd480;
+            col[i] = 2'd0;
+        end
+
+    // x position and direction for each column
+    function automatic [9:0] col_x(input [1:0] c);
+        case (c)
+            2'd0:    col_x = CX0;
+            2'd1:    col_x = CX1;
+            2'd2:    col_x = CX2;
+            default: col_x = CX3;
+        endcase
+    endfunction
+
+    function automatic [1:0] col_dir(input [1:0] c);
+        case (c)
+            2'd0:    col_dir = DIR0;
+            2'd1:    col_dir = DIR1;
+            2'd2:    col_dir = DIR2;
+            default: col_dir = DIR3;
+        endcase
+    endfunction
+
+    // correct_arrow is one-hot: bit i set -> column i
+    logic [1:0] spawn_col;
+    always @*
+        case (correct_arrow)
+            4'b0001: spawn_col = 2'd0;
+            4'b0010: spawn_col = 2'd1;
+            4'b0100: spawn_col = 2'd2;
+            default: spawn_col = 2'd3;
+        endcase
+
+    // lowest-numbered free slot
+    logic [1:0] free_idx;
+    logic       have_free;
+    always @* begin
+        have_free = 1'b0;
+        free_idx  = 2'd0;
+        for (int i = NS - 1; i >= 0; i--)
+            if (!act[i]) begin
+                have_free = 1'b1;
+                free_idx  = i[1:0];
+            end
     end
+
+    // beat is only 1 clock cycle long, so remember it until the next frame
+    logic spawn_pending = 1'b0;
 
     always @(posedge clk) begin
         if (frame_tick) begin
             // move and retire
-            for (int i = 0; i < 4; i++) begin
+            for (int i = 0; i < NS; i++) begin
                 if (act[i]) begin
                     my[i] <= my[i] - SPEED;
                     if (my[i] - SPEED <= -12'sd92)    // fully off the top
@@ -52,43 +100,41 @@ module sprite_renderer(
                 end
             end
 
-            // spawn: starts just below the screen in the next column
-            if (frame_cnt == SPAWN_FRAMES) begin
-                frame_cnt <= 6'd0;
-                act[next_col] <= 1'b1;
-                my[next_col]  <= 12'sd480;
-                next_col      <= next_col + 2'd1;
-            end else
-                frame_cnt <= frame_cnt + 6'd1;
+            // spawn the next beat's arrow in a free slot
+            if (spawn_pending) begin
+                spawn_pending <= 1'b0;
+                if (have_free && correct_arrow != 4'b0000) begin
+                    act[free_idx] <= 1'b1;
+                    my[free_idx]  <= 12'sd480;
+                    col[free_idx] <= spawn_col;
+                end
+            end
         end
+
+        if (beat) spawn_pending <= 1'b1;   // last, so it wins over the clear above
     end
 
     // ---------------- Which scrolling arrow is under this pixel ----------------
     wire signed [11:0] ys = {2'b00, y};
 
-    logic [3:0] min_;
-    always @* begin
-        min_[0] = act[0] && (x >= CX0) && (x < CX0 + W) && (ys >= my[0]) && (ys < my[0] + H);
-        min_[1] = act[1] && (x >= CX1) && (x < CX1 + W) && (ys >= my[1]) && (ys < my[1] + H);
-        min_[2] = act[2] && (x >= CX2) && (x < CX2 + W) && (ys >= my[2]) && (ys < my[2] + H);
-        min_[3] = act[3] && (x >= CX3) && (x < CX3 + W) && (ys >= my[3]) && (ys < my[3] + H);
-    end
-
     logic       m_act;
     logic [1:0] m_dir;
     logic [9:0] m_rx, m_ry;
-    wire  [11:0] dy0 = ys - my[0];
-    wire  [11:0] dy1 = ys - my[1];
-    wire  [11:0] dy2 = ys - my[2];
-    wire  [11:0] dy3 = ys - my[3];
+    logic [9:0]  cx;
+    logic [11:0] dy;
 
     always @* begin
-        m_act = 1'b1; m_dir = 2'd0; m_rx = 10'd0; m_ry = 10'd0;
-        if      (min_[0]) begin m_dir = DIR0; m_rx = x - CX0; m_ry = dy0[9:0]; end
-        else if (min_[1]) begin m_dir = DIR1; m_rx = x - CX1; m_ry = dy1[9:0]; end
-        else if (min_[2]) begin m_dir = DIR2; m_rx = x - CX2; m_ry = dy2[9:0]; end
-        else if (min_[3]) begin m_dir = DIR3; m_rx = x - CX3; m_ry = dy3[9:0]; end
-        else m_act = 1'b0;
+        m_act = 1'b0; m_dir = 2'd0; m_rx = 10'd0; m_ry = 10'd0;
+        for (int i = NS - 1; i >= 0; i--) begin      // slot 0 drawn on top
+            cx = col_x(col[i]);
+            dy = ys - my[i];
+            if (act[i] && (x >= cx) && (x < cx + W) && (ys >= my[i]) && (ys < my[i] + H)) begin
+                m_act = 1'b1;
+                m_dir = col_dir(col[i]);
+                m_rx  = x - cx;
+                m_ry  = dy[9:0];
+            end
+        end
     end
 
     // ---------------- Stationary outline row (unchanged) ----------------
@@ -125,7 +171,7 @@ module sprite_renderer(
         end
     endfunction
 
-    // ---------------- Pipeline (unchanged) ----------------
+    // ---------------- Pipeline ----------------
     logic       s_act1, m_act1, va1;
     logic [1:0] s_dir1, m_dir1;
     logic [9:0] s_rx1, s_ry1, m_rx1, m_ry1;
@@ -155,7 +201,7 @@ module sprite_renderer(
 
     // ---------------- Output mux ----------------
     wire [5:0] fillc = (m_dir_d == 2'd0 || m_dir_d == 2'd1) ? BLUE : RED;
-
+ 
     logic [5:0] rgb;
     always @* begin
         if (!video_active_d)                     rgb = 6'b000000;
@@ -164,7 +210,7 @@ module sprite_renderer(
         else if (s_act_d && codeS == 2'b01)      rgb = OUTLINE;
         else                                     rgb = BG;
     end
-
+ 
     assign vga_r = rgb[5:4];
     assign vga_g = rgb[3:2];
     assign vga_b = rgb[1:0];
