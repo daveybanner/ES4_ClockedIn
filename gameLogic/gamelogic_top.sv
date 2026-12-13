@@ -48,8 +48,8 @@ module gamelogic_top (
     logic       fake_music  = 1'b0;
 
     always_ff @(posedge clk) begin
-        was_playing <= (game_state == 2'd2);
-        if (game_state == 2'd2 && !was_playing) begin
+        was_playing <= (game_state == 2'd3);
+        if (game_state == 2'd3 && !was_playing) begin
             fake_music <= 1'b1;
             fake_beats <= 7'd0;
         end else if (fake_music && beat) begin

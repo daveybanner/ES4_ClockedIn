@@ -8,12 +8,25 @@ module screen_renderer(
     output logic [1:0] vga_r, vga_g, vga_b
 );
 
-    logic [1:0] screen, cursor;
-    // if game_gate = 0, show diff_select screen, otherwise, show the song menu 
-    // for the difficulty the player selected
-    assign screen = (game_state == 2'd0) ? 2'd0 : diff + 2'd1;
-    // on diff menu: cursor = diff, on song menu: cursor = song
-    assign cursor = (game_state == 2'd0) ? diff : song;
+    localparam DEBUG_ALL = 1'b0;
+    logic [2:0] screen;
+    logic [1:0] cursor;
+    always @* begin
+        case (game_state)
+            2'd0: begin 
+                screen = 3'd4;                
+                cursor = 2'd0; 
+            end
+            2'd1: begin
+                screen = 3'd0;
+                cursor = diff;
+            end
+            default: begin 
+                screen = {1'b0, diff} + 3'd1;
+                cursor = song; 
+            end
+        endcase
+    end
 
     localparam [5:0] IND_COLOR = 6'b111100;   // yellow
     localparam [5:0] BG        = 6'b000011;   // dark blue
@@ -29,21 +42,25 @@ module screen_renderer(
     logic [2:0] nopt;
     always @* begin
         case (screen)
-            2'd0: begin  // start screen: Easy / Medium / Hard
+            3'd0: begin  // start screen
                 ix = 10'd48; nopt = 3'd3;
-                oy0 = 10'd160; oy1 = 10'd280; oy2 = 10'd400; 
+                oy0 = 10'd160; oy1 = 10'd280; oy2 = 10'd400; oy3 = 10'd0;
             end
-            2'd1: begin  // easy songs
+            3'd1: begin  // easy songs
+                ix = 10'd24;  nopt = 3'd4;
+                oy0 = 10'd160; oy1 = 10'd280; oy2 = 10'd400; oy3 = 10'd0;
+            end
+            3'd2: begin  // medium songs
                 ix = 10'd24;  nopt = 3'd4;
                 oy0 = 10'd120; oy1 = 10'd205; oy2 = 10'd290; oy3 = 10'd375;
             end
-            2'd2: begin  // medium songs
+            3'd3: begin  // hard songs
                 ix = 10'd24;  nopt = 3'd4;
                 oy0 = 10'd120; oy1 = 10'd205; oy2 = 10'd290; oy3 = 10'd375;
             end
-            default: begin  // hard songs
-                ix = 10'd24;  nopt = 3'd4;
-                oy0 = 10'd120; oy1 = 10'd205; oy2 = 10'd290; oy3 = 10'd375;
+            default: begin 
+                ix = 10'd0;   nopt = 3'd0;
+                oy0 = 10'd0; oy1 = 10'd0; oy2 = 10'd0; oy3 = 10'd0;
             end
         endcase
     end
@@ -61,15 +78,16 @@ module screen_renderer(
 
 
     // ---- screen memory: 9600 words, each holds 2 pixels ----
-    (* ram_style = "block" *) logic [1:0] mem [0:9599];
+    (* ram_style = "block" *) logic [1:0] mem [0:11999];
     initial $readmemb("screens.mem", mem);
 
     // ---- 8x upscale ----
     wire [6:0]  col = x[9:3];
     wire [5:0]  row = y[8:3];
-    wire [14:0] base = (screen == 2'd0) ? 15'd0    :
-                       (screen == 2'd1) ? 15'd4800 :
-                       (screen == 2'd2) ? 15'd9600 : 15'd14400;
+    wire [14:0] base = (screen == 3'd0) ? 15'd0     :
+                       (screen == 3'd1) ? 15'd4800  :
+                       (screen == 3'd2) ? 15'd9600  :
+                       (screen == 3'd3) ? 15'd14400 : 15'd19200;
     wire [14:0] addr = base + ({9'd0, row} << 6) + ({9'd0, row} << 4) + {8'd0, col};
 
     // ---- indicator: right-pointing triangle, 24 wide x 32 tall ----

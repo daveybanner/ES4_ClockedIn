@@ -6,17 +6,19 @@ input  logic clk,
     output logic [1:0] difficulty,  // 0 = 85 BPM, 1 = 100 BPM, 2 = 120 BPM
     output logic [1:0] song,        // 0-3
     output logic start_game,  // high while the game is running
-    output logic [1:0] game_state  // 0 = difficulty menu, 1 = song menu, 2 = playing
+    output logic [1:0] game_state  // 0 = main menu, 1 = diff menu, 2 = song 
+                                   // menu, 3 = playing
 
 );
 
     typedef enum logic [1:0] {
+        MAIN_MENU,
         DIFF_SELECT,
         SONG_SELECT,
         PLAYING
     } state_t;
 
-    state_t state = DIFF_SELECT;
+    state_t state = MAIN_MENU;
     initial begin
         difficulty = 2'd0;
         song       = 2'd0;
@@ -37,7 +39,7 @@ input  logic clk,
     // Menu state machine
     always_ff @(posedge clk) begin
         if (reset) begin
-            state       <= DIFF_SELECT;
+            state       <= MAIN_MENU;
             difficulty  <= 2'd0;
             song        <= 2'd0;
             player_prev <= 4'b0000;
@@ -45,23 +47,28 @@ input  logic clk,
             player_prev <= player;
 
         case (state)
+            MAIN_MENU: begin
+                if (right_p) state <= DIFF_SELECT;
+            end
             DIFF_SELECT: begin
                 if (down_p && difficulty != 2) difficulty <= difficulty + 1;
                 if (up_p  && difficulty != 0) difficulty <= difficulty - 1;
                 if (right_p) state <= SONG_SELECT;
+                if (left_p) state <= MAIN_MENU;
             end
 
             SONG_SELECT: begin
                 if (down_p && song != 3) song  <= song + 1;
                 if (up_p && song != 0)  song  <= song - 1;
                 if (right_p) state <= PLAYING;
-                if (left_p) state <= DIFF_SELECT
+                if (left_p) state <= DIFF_SELECT;
             end
 
-            PLAYING:
-                if (game_over) state <= DIFF_SELECT;
+            PLAYING: begin
+                if (game_over) state <= MAIN_MENU;
+            end
 
-            default: state <= DIFF_SELECT;
+            default: state <= MAIN_MENU;
         endcase
         end
     end
