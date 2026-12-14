@@ -5,6 +5,10 @@ module top (
     input  logic       btn_down,
     input  logic       btn_right,
 
+    output logic [1:0] ESP_diff_pins, ESP_song_pins,
+    output logic       ESP_startsong_pin,
+    input logic        ESP_gamestart_pin,
+
     output logic [1:0] vga_r, vga_g, vga_b,
     output logic       hsync, vsync
 );
@@ -42,6 +46,14 @@ module top (
         .full(full), .half(half), .miss(miss),
 
         .score(score), .combo(combo), .hs0(hs0), .hs1(hs1), .hs2(hs2)
+    );
+
+    // ---------------- esp interfacing for music ------------
+    ESP_interface u_esp (
+        .diff_in(difficulty), .diff_to_ESP(ESP_diff_pins), .song_selected(song),
+        .song_to_ESP(ESP_song_pins), .user_started_game(start_game), 
+        .start_playing_song(ESP_startsong_pin), .ESP_beat_started(ESP_gamestart_pin),
+        .start_arrows(music_on)
     );
 
     // ---------------- graphics ----------------

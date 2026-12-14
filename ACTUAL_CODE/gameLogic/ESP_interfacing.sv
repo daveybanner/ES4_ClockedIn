@@ -1,4 +1,4 @@
-module ESP_test (
+module ESP_interface (
     // From Menu -> ESP
     input logic [1:0] diff_in,
     output logic [1:0] diff_to_ESP,

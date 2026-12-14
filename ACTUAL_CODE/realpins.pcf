@@ -13,3 +13,10 @@ set_io btn_left 42
 set_io btn_down 37
 set_io btn_up 43
 set_io btn_right 32
+
+set_io ESP_diff_pins[0] 6
+set_io ESP_diff_pins[1] 9
+set_io ESP_song_pins[0] 11
+set_io ESP_song_pins[1] 18
+set_io ESP_startsong_pin 19
+set_io ESP_gamestart_pin 13
