@@ -57,7 +57,7 @@ module game (
     assign music_start = start_game &&  music_on && !music_prev;   // 1-cycle pulse
     assign music_end   = start_game && !music_on &&  music_prev;   // 1-cycle //pulse
 
-   assign game_over = music_end;
+    //assign game_over = music_end;
 
     // ---------------- beats ----------------
     // restart lines the beats up with the music

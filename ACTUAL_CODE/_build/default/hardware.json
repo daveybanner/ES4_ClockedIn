@@ -157980,14 +157980,6 @@
             "src": "gameLogic\\game.sv:53.52-53.61"
           }
         },
-        "u_game.music_end": {
-          "hide_name": 0,
-          "bits": [ "0" ],
-          "attributes": {
-            "hdlname": "u_game music_end",
-            "src": "gameLogic/game.sv:60.52-60.61"
-          }
-        },
         "u_game.music_on": {
           "hide_name": 0,
           "bits": [ 11 ],

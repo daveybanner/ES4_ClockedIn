@@ -1,8 +1,12 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 timestamp: "13221238119"
 =======
 timestamp: "13212837005"
 >>>>>>> 99c39ea414aea4cf80af0fb8cfe2be6e18ff1515
+=======
+timestamp: "13213841276"
+>>>>>>> 15bc292024455cfe954c44da86d9caa779e2ec5d
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
