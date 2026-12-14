@@ -17,7 +17,7 @@ module sprite_renderer(
     localparam [9:0] SY  = 10'd50;
 
     // 0=up 1=down 2=left 3=right
-    localparam [1:0] DIR0 = 2'd2, DIR1 = 2'd1, DIR2 = 2'd0, DIR3 = 2'd3;
+    localparam [1:0] DIR0 = 2'd2, DIR1 = 2'd0, DIR2 = 2'd1, DIR3 = 2'd3;
 
     localparam [5:0] BG      = 6'b101010;
     localparam [5:0] OUTLINE = 6'b000000;
