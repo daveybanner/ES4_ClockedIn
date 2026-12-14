@@ -4,7 +4,7 @@ module game (
     input  logic        btn_up,
     input  logic        btn_down,
     input  logic        btn_right,
-    output  logic       music_on,      // high while the song is playing (from the ESP)
+    input  logic       music_on,      // high while the song is playing (from the ESP)
 
     // menus
     output logic [3:0]  player,        // cleaned-up buttons: 1000 left, 0100 up, 0010 down, 0001 right
@@ -38,10 +38,15 @@ module game (
     );
 
 
-    logic music_on;
-    assign music_on = start_game; 
     // ---------------- menu ----------------
     logic game_over;
+    always_comb begin
+        if (music_on && start_game) begin
+            game_over = 1'b1;
+        end else begin
+            game_over = 1'b0;
+        end
+    end
 
     menu_logic u_menu (
         .clk(clk), .reset(1'b0), .player(player), .game_over(game_over),
