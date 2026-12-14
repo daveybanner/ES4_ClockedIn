@@ -33,7 +33,7 @@ end
 
 always_comb begin
     case(bpm)
-        2'b00: correctarrow = output2; //85
+        2'b00: correctarrow = output3; //85
         2'b01: correctarrow = output3; //100
         2'b10: correctarrow = output4; //120
     default: correctarrow = inputarrows;
