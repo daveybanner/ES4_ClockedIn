@@ -22,21 +22,22 @@ def bin_to_dec (two_bit_in):
     return result
 
 while True:
-    beat_strt_out.on()
+    beat_strt_out.off()
     # Wait for FPGA to trigger start condition
-    while True:
-        if FPGA_start.value():
-            break
-    
+    while FPGA_start.value():
+        time.sleep_ms(10)
+        
+    while not FPGA_start.value():
+        time.sleep_ms(10)
     # Randomly select song from selected difficulty
     song_index = bin_to_dec(songs_in)
     selected_song = ""
     if diff_in[0].value() == 1:
-        selected_song = easy_songs[song_index]
+        selected_song = hard_songs[song_index]
     elif diff_in[1].value() == 1:
         selected_song = medium_songs[song_index]
     else:
-        selected_song = hard_songs[song_index]
+        selected_song = easy_songs[song_index]
        
     # Give song data to laptop
     print(json.dumps({"song": selected_song}))
@@ -45,7 +46,7 @@ while True:
     time.sleep(5)
     
     # Give FPGA signal to start
-    beat_strt_out.off()
+    beat_strt_out.on()
 
     # Start listening for Laptop input
     poll_obj = select.poll()
@@ -63,5 +64,6 @@ while True:
                 except ValueError:
                     print(json.dumps({"error": "invalid_json", "raw": line}))
                 
+
 
 
