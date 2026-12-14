@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-timestamp: "13190823799"
-=======
-timestamp: "13184548878"
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
+timestamp: "13192149002"
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"

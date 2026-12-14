@@ -51,13 +51,9 @@ module graphics (
         .clk(clk), .x(col), .y(row), .video_active(active),
         .beat(beat && playing),
         .correct_arrow(spawn_arrow),     // (sprite_renderer's name for it)
-<<<<<<< HEAD
+        .bpm(difficulty),                // arrow speed depends on the BPM
         .vga_r(play_r), .vga_g(play_g), .vga_b(play_b),
         .btn(btn)
-=======
-        .bpm(difficulty),                // arrow speed depends on the BPM
-        .vga_r(play_r), .vga_g(play_g), .vga_b(play_b)
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
     );
 
     // ---------------- in-game score, top right (1 cycle) ----------------

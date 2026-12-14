@@ -32,9 +32,6 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
-<<<<<<< HEAD
-    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
-=======
     logic [9:0] speed_fp;                  // 1/256ths of a pixel per frame
     always @*
         case (bpm)
@@ -47,7 +44,6 @@ module sprite_renderer(
 
    
 
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
     localparam NS = 8;
 
     wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
@@ -58,10 +54,6 @@ module sprite_renderer(
     always @*
         for (int i = 0; i < NS; i++) my[i] = my_fp[i][19:8];
     logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
-<<<<<<< HEAD
-=======
-
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
 
     initial
         for (int i = 0; i < NS; i++) begin
@@ -127,11 +119,8 @@ module sprite_renderer(
                 end
             end
 
-<<<<<<< HEAD
-=======
 
 
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
             // spawn the next beat's arrow in a free slot
             if (spawn_pending) begin
                 spawn_pending <= 1'b0;
@@ -141,10 +130,6 @@ module sprite_renderer(
                     col[free_idx]   <= pending_col;
                 end
             end
-<<<<<<< HEAD
-=======
-
->>>>>>> e354c8f64b5159a4311fd35a5257c606c473bbe2
         end
 
         // grab the arrow on the beat itself, in case it changes before the
@@ -276,9 +261,10 @@ module sprite_renderer(
     always @* begin
         if (!video_active_d)                     rgb = 6'b000000;
         else if (score_on_d)                     rgb = OUTLINE;
+        else if (s_act_d && codeS == 2'b01 && s_lit_d)  rgb = YELLOW;
         else if (m_act_d && codeM == 2'b01)      rgb = OUTLINE;
         else if (m_act_d && codeM == 2'b10)      rgb = fillc;
-        else if (s_act_d && codeS == 2'b01)      rgb = s_lit_d ? YELLOW : OUTLINE;
+        else if (s_act_d && codeS == 2'b01)      rgb = OUTLINE;
         else                                     rgb = BG;
     end
  
