@@ -32,12 +32,12 @@ module top (
     logic        full, half, miss;
     logic [15:0] score, hs0, hs1, hs2;
     logic [7:0]  combo;
-    logic        music_on;
+    //logic        music_on;
 
     game u_game (
         .clk(pix_clk),
         .btn_left(btn_left), .btn_up(btn_up), .btn_down(btn_down), .btn_right(btn_right),
-        .music_on(music_on),        // add back with the ESP
+        //.music_on(music_on),        // add back with the ESP
 
         .player(player), .game_state(game_state),
         .difficulty(difficulty), .song(song), .start_game(start_game),
