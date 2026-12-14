@@ -4,7 +4,7 @@ module game (
     input  logic        btn_up,
     input  logic        btn_down,
     input  logic        btn_right,
-    //input  logic        music_on,      // high while the song is playing (from the ESP)
+    input  logic       music_on,      // high while the song is playing (from the ESP)
 
     // menus
     output logic [3:0]  player,        // cleaned-up buttons: 1000 left, 0100 up, 0010 down, 0001 right
