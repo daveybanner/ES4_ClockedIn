@@ -4,7 +4,7 @@ module game (
     input  logic        btn_up,
     input  logic        btn_down,
     input  logic        btn_right,
-    input  logic       music_on,      // high while the song is playing (from the ESP)
+    input  logic        music_on,      // high while the song is playing (from the ESP)
 
     // menus
     output logic [3:0]  player,        // cleaned-up buttons: 1000 left, 0100 up, 0010 down, 0001 right
@@ -40,24 +40,33 @@ module game (
 
     // ---------------- menu ----------------
     logic game_over;
-    logic music_on;
-    assign music_on = start_game;
 
     menu_logic u_menu (
         .clk(clk), .reset(1'b0), .player(player), .game_over(game_over),
         .difficulty(difficulty), .song(song), .start_game(start_game),
         .game_state(game_state)
     );
+
     // ---------------- waiting for the music ----------------
+    // music_on from the ESP: high for the whole song, low when it's done
+    logic m0 = 1'b0, m1 = 1'b0, m1_prev = 1'b0;
+    always_ff @(posedge clk) begin
+        m0 <= music_on;
+        m1 <= m0;
+        m1_prev <= m1;
+    end
 
-    logic playing, music_prev = 1'b0, music_start, music_end;
-    always_ff @(posedge clk) music_prev <= music_on;
+    logic music_started = 1'b0, started_prev = 1'b0;
+    always_ff @(posedge clk) begin
+        if (!start_game) music_started <= 1'b0;
+        else if (m1)     music_started <= 1'b1;
+        started_prev <= music_started;
+    end
 
-    assign playing     = start_game && music_on;
-    assign music_start = start_game &&  music_on && !music_prev;   // 1-cycle pulse
-    assign music_end   = start_game && !music_on &&  music_prev;   // 1-cycle //pulse
-
-    //assign game_over = music_end;
+    logic playing, music_start;
+    assign playing     = start_game && music_started;
+    assign music_start = music_started && !started_prev;   // music began: 1-cycle pulse
+    assign game_over   = playing && m1_prev && !m1;        // music ended: 1-cycle puls
 
     // ---------------- beats ----------------
     // restart lines the beats up with the music

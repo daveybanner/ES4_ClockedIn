@@ -1,12 +1,4 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-timestamp: "13221238119"
-=======
-timestamp: "13212837005"
->>>>>>> 99c39ea414aea4cf80af0fb8cfe2be6e18ff1515
-=======
-timestamp: "13213841276"
->>>>>>> 15bc292024455cfe954c44da86d9caa779e2ec5d
+timestamp: "13232005323"
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
@@ -18,14 +10,14 @@ fpga_info {
   }
 }
 environment {
-  platform_id: "windows-amd64"
-  is_windows: true
+  platform_id: "darwin-arm64"
+  is_windows: false
   terminal_mode: FORCE_TERMINAL
   theme_name: "light"
-  yosys_path: "C:\\Users\\david\\.apio\\packages\\oss-cad-suite\\share\\yosys"
-  trellis_path: "C:\\Users\\david\\.apio\\packages\\oss-cad-suite\\share\\trellis"
-  scons_shell_id: "cmd"
-  xilinx_prjxray_db_path: "C:\\Users\\david\\.apio\\packages\\openxc7\\share\\nextpnr\\external\\prjxray-db"
+  yosys_path: "/Users/henryalmoney/.apio/packages/oss-cad-suite/share/yosys"
+  trellis_path: "/Users/henryalmoney/.apio/packages/oss-cad-suite/share/trellis"
+  scons_shell_id: "zsh"
+  xilinx_prjxray_db_path: "/Users/henryalmoney/.apio/packages/openxc7/share/nextpnr/external/prjxray-db"
 }
 apio_env_params {
   env_name: "default"
@@ -35,6 +27,6 @@ apio_env_params {
 }
 target {
   upload {
-    programmer_cmd: "iceprog -d d:1/26 $SOURCE"
+    programmer_cmd: "iceprog -d d:0/1 $SOURCE"
   }
 }
