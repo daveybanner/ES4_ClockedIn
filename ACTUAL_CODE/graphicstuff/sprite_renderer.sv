@@ -4,6 +4,7 @@ module sprite_renderer(
     input  wire        video_active,
     input wire beat,
     input wire [3:0] correct_arrow,
+    input wire [3:0] btn,
     input wire [15:0] score,
     output logic [1:0] vga_r, vga_g, vga_b
 );
@@ -21,6 +22,7 @@ module sprite_renderer(
     localparam [5:0] OUTLINE = 6'b000000;
     localparam [5:0] BLUE    = 6'b000011;
     localparam [5:0] RED     = 6'b110000;
+    localparam [5:0] YELLOW  = 6'b111100;
 
     (* ram_style = "block" *) logic [1:0] memS [0:N*N-1];
     (* ram_style = "block" *) logic [1:0] memM [0:N*N-1];
@@ -29,18 +31,6 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
-<<<<<<< HEAD:graphicstuff/sprite_renderer.sv
-    // ---------------- Scrolling arrows: one slot per column ----------------
-    localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
-    localparam [5:0] SPAWN_FRAMES = 7'd59;        // a spawn every 60 frames
-
-    wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
-
-    logic [3:0]          act    = 4'b0000;        // is this column's arrow alive
-    logic signed [11:0]  my [0:3];                // top y of each arrow (signed: can go off the top)
-    logic [5:0]          frame_cnt = 7'd0;
-    logic [1:0]          next_col  = 2'd0;
-=======
     localparam signed [11:0] SPEED = 12'sd4;      // pixels per frame
     localparam NS = 8;
 
@@ -49,7 +39,6 @@ module sprite_renderer(
     logic [NS-1:0]       act = '0;                // is this slot's arrow alive
     logic signed [11:0]  my  [0:NS-1];            // top y of each arrow (signed: can go off the top)
     logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
->>>>>>> dfbbf46dd0499d5edf26775cde5f2d34ea483f3b:ACTUAL_CODE/graphicstuff/sprite_renderer.sv
 
     initial
         for (int i = 0; i < NS; i++) begin
@@ -113,16 +102,6 @@ module sprite_renderer(
                 end
             end
 
-<<<<<<< HEAD:graphicstuff/sprite_renderer.sv
-            // spawn: starts just below the screen in the next column
-            if (frame_cnt == SPAWN_FRAMES) begin
-                frame_cnt <= 7'd0;
-                act[next_col] <= 1'b1;
-                my[next_col]  <= 12'sd480;
-                next_col      <= next_col + 2'd1;
-            end else
-                frame_cnt <= frame_cnt + 7'd1;
-=======
             // spawn the next beat's arrow in a free slot
             if (spawn_pending) begin
                 spawn_pending <= 1'b0;
@@ -132,7 +111,6 @@ module sprite_renderer(
                     col[free_idx] <= spawn_col;
                 end
             end
->>>>>>> dfbbf46dd0499d5edf26775cde5f2d34ea483f3b:ACTUAL_CODE/graphicstuff/sprite_renderer.sv
         end
 
         if (beat) spawn_pending <= 1'b1;   // last, so it wins over the clear above
@@ -168,6 +146,18 @@ module sprite_renderer(
     assign sin[1] = sy_in && (x >= CX1) && (x < CX1 + W);
     assign sin[2] = sy_in && (x >= CX2) && (x < CX2 + W);
     assign sin[3] = sy_in && (x >= CX3) && (x < CX3 + W);
+
+        // synchronize the buttons, then update once per frame
+    logic [3:0] btn_meta = 4'b0000, btn_sync = 4'b0000, btn_held = 4'b0000;
+
+    always @(posedge clk) begin
+        btn_meta <= btn;
+        btn_sync <= btn_meta;
+        if (frame_tick) btn_held <= btn_sync;
+    end
+
+    wire s_lit = |(sin & btn_held);    // pixel is in a pressed column's target
+    logic s_lit1, s_lit2, s_lit_d;
 
     logic       s_act;
     logic [1:0] s_dir;
@@ -209,6 +199,9 @@ module sprite_renderer(
     logic [1:0] m_dir_d;
 
     always @(posedge clk) begin
+        s_lit1  <= s_lit;
+        s_lit2  <= s_lit1;
+        s_lit_d <= s_lit2;
         s_act1 <= s_act;  s_dir1 <= s_dir;  s_rx1 <= s_rx;  s_ry1 <= s_ry;
         m_act1 <= m_act;  m_dir1 <= m_dir;  m_rx1 <= m_rx;  m_ry1 <= m_ry;
         va1    <= video_active;
@@ -243,9 +236,10 @@ module sprite_renderer(
     logic [5:0] rgb;
     always @* begin
         if (!video_active_d)                     rgb = 6'b000000;
+        else if (score_on_d)                     rgb = OUTLINE;
         else if (m_act_d && codeM == 2'b01)      rgb = OUTLINE;
         else if (m_act_d && codeM == 2'b10)      rgb = fillc;
-        else if (s_act_d && codeS == 2'b01)      rgb = OUTLINE;
+        else if (s_act_d && codeS == 2'b01)      rgb = s_lit_d ? YELLOW : OUTLINE;
         else                                     rgb = BG;
     end
  
