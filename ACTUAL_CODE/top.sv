@@ -32,7 +32,7 @@ module top (
     logic        full, half, miss;
     logic [15:0] score, hs0, hs1, hs2;
     logic [7:0]  combo;
-    logic        music_on
+    logic        music_on;
 
     game u_game (
         .clk(pix_clk),
