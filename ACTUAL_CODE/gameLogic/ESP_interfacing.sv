@@ -2,7 +2,7 @@ module ESP_interface (
     // From Menu -> ESP
     input logic [1:0] diff_in,
     output logic [1:0] diff_to_ESP,
-    input logic [1:0] song_selected
+    input logic [1:0] song_selected,
     output logic [1:0] song_to_ESP,
     input logic user_started_game,
     output logic start_playing_song,
