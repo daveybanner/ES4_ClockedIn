@@ -14,11 +14,11 @@ beat_strt_out = Pin(6, Pin.OUT)
 # Global Variables
 MAX_SONGS = 4
 hard_songs = ["Bad Romance", "Don't Stop 'Til You Get Enough", "Stateside", "TikTok"]
-medium_songs = ["Crazy in Love", "I want it that way", "Pill in Ibiza", "Unwritten"]
+medium_songs = ["I want it that way", "Unwritten", "Crazy in Love", "Pill in Ibiza"]
 easy_songs = ["Bad Blood", "BlindingLights", "ByeByeBye", "Umbrella"]
 
 def bin_to_dec (two_bit_in):
-    result = (2 * two_bit_in[1].value() + two_bit_in[0].value())
+    result = (2 * two_bit_in[0].value() + two_bit_in[1].value())
     return result
 
 while True:
