@@ -65,6 +65,7 @@ module top (
         .beats_played(beats_played), .player(player),
         .full(full), .half(half), .miss(miss), .combo(combo),
         .hsync(hsync), .vsync(vsync),
-        .vga_r(vga_r), .vga_g(vga_g), .vga_b(vga_b)
+        .vga_r(vga_r), .vga_g(vga_g), .vga_b(vga_b),
+        .btn({btn_left, btn_up, btn_down, btn_right})
     );
 endmodule
