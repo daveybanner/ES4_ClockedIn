@@ -14,20 +14,21 @@ beat_strt_out = Pin(6, Pin.OUT)
 # Global Variables
 MAX_SONGS = 4
 hard_songs = ["Bad Romance", "Don't Stop 'Til You Get Enough", "Stateside", "TikTok"]
-medium_songs = ["Crazy in Love", "I want it that way", "Pill in Ibiza", "Unwritten"]
+medium_songs = ["I want it that way", "Unwritten", "Crazy in Love", "Pill in Ibiza"]
 easy_songs = ["Bad Blood", "BlindingLights", "ByeByeBye", "Umbrella"]
 
 def bin_to_dec (two_bit_in):
-    result = (2 * two_bit_in[1].value() + two_bit_in[0].value())
+    result = (2 * two_bit_in[0].value() + two_bit_in[1].value())
     return result
 
 while True:
     beat_strt_out.off()
     # Wait for FPGA to trigger start condition
-    while True:
-        if FPGA_start.value():
-            break
-    
+    while FPGA_start.value():
+        time.sleep_ms(10)
+        
+    while not FPGA_start.value():
+        time.sleep_ms(10)
     # Randomly select song from selected difficulty
     song_index = bin_to_dec(songs_in)
     selected_song = ""
@@ -63,5 +64,6 @@ while True:
                 except ValueError:
                     print(json.dumps({"error": "invalid_json", "raw": line}))
                 
+
 
 
