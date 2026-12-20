@@ -24,9 +24,11 @@ def bin_to_dec (two_bit_in):
 while True:
     beat_strt_out.off()
     # Wait for FPGA to trigger start condition
-    while True:
-        if FPGA_start.value():
-            break
+    while FPGA_start.value():
+        time.sleep(0.1)
+
+    while !FPGA_start.value():
+        time.sleep(0.01)
     
     # Randomly select song from selected difficulty
     song_index = bin_to_dec(songs_in)
