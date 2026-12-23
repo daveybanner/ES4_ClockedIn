@@ -8,8 +8,8 @@ import select
 # Pin declarations
 diff_in = [Pin(3, Pin.IN), Pin(4, Pin.IN)]
 songs_in = [Pin(38, Pin.IN), Pin(37, Pin.IN)]
-FPGA_start = Pin(5, Pin.IN)
-beat_strt_out = Pin(6, Pin.OUT)
+start_song = Pin(5, Pin.IN)
+start_arrows = Pin(6, Pin.OUT)
 
 # Global Variables
 MAX_SONGS = 4
@@ -22,11 +22,13 @@ def bin_to_dec (two_bit_in):
     return result
 
 while True:
-    beat_strt_out.off()
+    start_arrows.off()
     # Wait for FPGA to trigger start condition
-    while True:
-        if FPGA_start.value():
-            break
+    while start_song.value():
+        time.sleep(0.1)
+
+    while !start_song.value():
+        time.sleep(0.01)
     
     # Randomly select song from selected difficulty
     song_index = bin_to_dec(songs_in)
@@ -45,7 +47,7 @@ while True:
     time.sleep(5)
     
     # Give FPGA signal to start
-    beat_strt_out.on()
+    start_arrows.on()
 
     # Start listening for Laptop input
     poll_obj = select.poll()

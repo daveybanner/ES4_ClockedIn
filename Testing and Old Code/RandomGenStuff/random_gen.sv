@@ -32,8 +32,7 @@ module random_gen (
     
     always_comb begin
         repeat_match  = (truncate[1:0] == curr_direction);
-        reject_repeat = repeat_match;
-        //diff && repeat_match && (weight <= 32'h7FFF_FFFF);
+        reject_repeat = diff && repeat_match && (weight <= 32'h7FFF_FFFF);
 
         case (curr_direction)
             2'b00:   arrows = 4'b0010; // down
