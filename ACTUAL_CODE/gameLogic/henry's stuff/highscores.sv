@@ -16,13 +16,16 @@ module highscores (
   always_ff @(posedge clk)
     // if game over, look at score and compare to high scores
     if (save) begin
+      // if the highest score, move 1st to 2nd, 2nd to 3rd
       if (new_score > hs0) begin
         hs2 <= hs1;
         hs1 <= hs0;
         hs0 <= new_score;
+      // if second highest score, move 2nd to 3rd
       end else if (new_score > hs1) begin
         hs2 <= hs1;
         hs1 <= new_score;
+      // if third highest score, add to bottom 
       end else if (new_score > hs2)
         hs2 <= new_score;
     end

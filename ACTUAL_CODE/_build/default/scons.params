@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 timestamp: "23123126974"
+=======
+timestamp: "14144128320"
+>>>>>>> b228ed2ddc7e4dc655470e411656f6a710b94de7
 arch: ice40
 fpga_info {
   fpga_id: "ice40up5k-sg48"
@@ -30,3 +34,11 @@ apio_env_params {
   top_module: "top"
   constraint_file: "realpins.pcf"
 }
+<<<<<<< HEAD
+=======
+target {
+  upload {
+    programmer_cmd: "iceprog -d d:1/1 $SOURCE"
+  }
+}
+>>>>>>> b228ed2ddc7e4dc655470e411656f6a710b94de7

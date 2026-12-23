@@ -1,17 +1,6 @@
 """
 Laptop-side companion for the ESP32 song-select script.
 
-Cycle:
-  1. Wait for {"song": "<title>"} from the ESP32 over serial
-  2. Start playing the matching audio file
-  3. Send {"action": "start", "value": true} so the ESP32 raises beat_strt_out
-  4. Wait for the ack, let the song finish, then go back to step 1
-Stops cleanly on Ctrl+C.
-
-Setup:
-  pip install pyserial pygame
-  Put audio files in ./songs/ named after the titles (song0.wav, song0.mp3, ...)
-
 Usage:
   python laptop_player.py COM3                 (Windows)
   python laptop_player.py /dev/ttyUSB0         (Linux)
@@ -26,12 +15,14 @@ from pathlib import Path
 import pygame
 import serial
 
+# Universal Variables for files and ESP communication
 BAUD = 115200
 CWD = Path.cwd()
 SONG_DIR = "All Songs (MP3)"
 DIFFICULTY_FOLDERS = ("85 BPM final songs", "100 BPM final songs", "120 BPM final songs")
 ACK_TIMEOUT_S = 2.0
 
+# Try to find song file in song folders, return directory to song
 def find_song_file(title):
     for folder in DIFFICULTY_FOLDERS:
         path = CWD / SONG_DIR / folder / f"{title} FINAL.mp3"
@@ -40,9 +31,9 @@ def find_song_file(title):
             return path
     return None
 
-
+ 
 def read_json_line(ser):
-    """Return one parsed JSON dict from the ESP32, or None if nothing valid arrived."""
+    # Return one parsed JSON dict from the ESP32, or None if nothing valid arrived.
     raw = ser.readline()
     if not raw:
         return None
@@ -56,12 +47,12 @@ def read_json_line(ser):
         print(f"[esp32] {line}")
         return None
 
-
+# Sending JSON file over USB to ESP
 def send_json(ser, obj):
     ser.write((json.dumps(obj) + "\n").encode("utf-8"))
     ser.flush()
 
-
+# Make sure ESP acknowledges recieving message from laptop
 def wait_for_ack(ser):
     deadline = time.time() + ACK_TIMEOUT_S
     while time.time() < deadline:
@@ -77,6 +68,7 @@ def wait_for_ack(ser):
 
 
 def main():
+    # Ensure correct usage of program with COM port
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
@@ -84,6 +76,7 @@ def main():
     port = sys.argv[1]
     pygame.mixer.init()
 
+    # Begin Serial communication
     with serial.Serial(port, BAUD, timeout=0.5) as ser:
         print(f"Listening on {port}. Ctrl+C to quit.")
         try:
@@ -93,6 +86,7 @@ def main():
                 if not msg or "song" not in msg:
                     continue
 
+                # Print what song was selected for debugging
                 title = msg["song"]
                 print(f"ESP32 selected: {title}")
 
@@ -103,14 +97,16 @@ def main():
                     send_json(ser, {"state": "done"})
                     continue
 
-                # 2. Play the song, 3. then tell the ESP32 to start the beat
+                # Begin playing the song
                 pygame.mixer.music.load(str(path))
                 pygame.mixer.music.play()
 
-                # 4. Let the song finish before listening for the next one
+                # Let the song finish before listening for the next one
                 while pygame.mixer.music.get_busy():
                     time.sleep(0.1)
                 send_json(ser, {"state": "done"})
+
+                # Print to monitor system
                 print("Song finished, waiting for next start...\n")
 
         except KeyboardInterrupt:
