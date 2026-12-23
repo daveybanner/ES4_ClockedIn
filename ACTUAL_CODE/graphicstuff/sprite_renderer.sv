@@ -1,30 +1,34 @@
 module sprite_renderer(
-    input  wire        clk,
-    input  wire [9:0]  x, y,
-    input  wire        video_active,
-    input wire beat,
-    input wire [3:0] correct_arrow,
-    input wire [3:0] btn,
-    input wire [15:0] score,
-    input wire [1:0] bpm,
+    input logic clk,
+    input logic [9:0]  x, y,
+    input logic video_active,
+    input logic beat,
+    input logic [3:0] correct_arrow,
+    input logic [3:0] btn,
+    input logic [15:0] score,
+    input logic [1:0] bpm,
     output logic [1:0] vga_r, vga_g, vga_b
 );
+    // Arrow box width & height
     localparam W = 92;
     localparam H = 92;
-    localparam N = 92;                    // stored image size
+    localparam N = 92; // stored image size
 
+    // Stationary arrow outline positions
     localparam [9:0] CX3 = 10'd121, CX2 = 10'd223, CX1 = 10'd325, CX0 = 10'd427;
     localparam [9:0] SY  = 10'd50;
 
-    // 0=up 1=down 2=left 3=right
+    // 0=down 1=up 2=right 3=left
     localparam [1:0] DIR0 = 2'd2, DIR1 = 2'd0, DIR2 = 2'd1, DIR3 = 2'd3;
 
-    localparam [5:0] BG      = 6'b101010;
-    localparam [5:0] OUTLINE = 6'b000000;
-    localparam [5:0] BLUE    = 6'b000011;
-    localparam [5:0] RED     = 6'b110000;
-    localparam [5:0] YELLOW  = 6'b111100;
+    // Colors
+    localparam [5:0] BG = 6'b101010; // grey
+    localparam [5:0] OUTLINE = 6'b000000; // black
+    localparam [5:0] BLUE = 6'b000011;
+    localparam [5:0] RED = 6'b110000;
+    localparam [5:0] YELLOW = 6'b111100;
 
+    // Arrow image
     (* ram_style = "block" *) logic [1:0] memS [0:N*N-1];
     (* ram_style = "block" *) logic [1:0] memM [0:N*N-1];
     initial begin
@@ -32,36 +36,36 @@ module sprite_renderer(
         $readmemb("WORRA_new.mem", memM);
     end
 
-    logic [9:0] speed_fp;                  // 1/256ths of a pixel per frame
+    // Arrow speed
+    logic [9:0] speed_fp;     // 1/256ths of a pixel per frame
     always @*
         case (bpm)
-                2'd1:    speed_fp = 10'd1000;   // 100 BPM: 2.989 px/frame
-                2'd2:    speed_fp = 10'd900;   // 120 BPM
-            default: speed_fp = 10'd850;   //  85 BPM: 3.388 px/frame
+                2'd1: speed_fp = 10'd1000;   // 100 BPM
+                2'd2: speed_fp = 10'd900;   // 120 BPM
+            default: speed_fp = 10'd850;   //  85 BPM
         endcase
-    wire signed [19:0] speed_s = {10'd0, speed_fp};
+    logic signed [19:0] speed_s = {10'd0, speed_fp};
 
-
-   
-
+// ----------- Arrow slots ----------
     localparam NS = 8;
 
-    wire frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
+    logic frame_tick = (x == 10'd0) && (y == 10'd480);   // one pulse per frame
 
-    logic [NS-1:0]       act = '0;                // is this slot's arrow alive
+    logic [NS-1:0] act = '0;           // is this slot's arrow alive
     logic signed [19:0] my_fp [0:NS-1];    // position × 256 (8 fraction bits)
     logic signed [11:0] my    [0:NS-1];    // whole pixels, used for drawing
     always @*
         for (int i = 0; i < NS; i++) my[i] = my_fp[i][19:8];
-    logic [1:0]          col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
+    logic [1:0] col [0:NS-1];            // which column each arrow is in (0 = CX0 ... 3 = CX3)
 
+    // Spawn position
     initial
         for (int i = 0; i < NS; i++) begin
             my_fp[i] = 20'sd480 <<< 8;
             col[i] = 2'd0;
         end
 
-    // x position and direction for each column
+    // x position and direction for each column (Left edge)
     function automatic [9:0] col_x(input [1:0] c);
         case (c)
             2'd0:    col_x = CX0;
@@ -71,6 +75,7 @@ module sprite_renderer(
         endcase
     endfunction
 
+    // orientation of the arrow in that column
     function automatic [1:0] col_dir(input [1:0] c);
         case (c)
             2'd0:    col_dir = DIR0;
@@ -92,7 +97,7 @@ module sprite_renderer(
 
     // lowest-numbered free slot
     logic [2:0] free_idx;
-    logic       have_free;
+    logic have_free;
     always @* begin
         have_free = 1'b0;
         free_idx = 3'd0;
@@ -105,7 +110,7 @@ module sprite_renderer(
 
     // beat is only 1 clock cycle long, so remember it (and which arrow it
     // was) until the next frame
-    logic       spawn_pending = 1'b0;
+    logic spawn_pending = 1'b0;
     logic [1:0] pending_col   = 2'd0;
 
     always @(posedge clk) begin
@@ -141,14 +146,15 @@ module sprite_renderer(
     end
 
     // ---------------- Which scrolling arrow is under this pixel ----------------
-    wire signed [11:0] ys = {2'b00, y};
+    logic signed [11:0] ys = {2'b00, y};
 
-    logic       m_act;
-    logic [1:0] m_dir;
-    logic [9:0] m_rx, m_ry;
+    logic m_act;
+    logic [1:0] m_dir; // orientation
+    logic [9:0] m_rx, m_ry; // pixel position
     logic [9:0]  cx;
     logic [11:0] dy;
 
+    // The top of the sprite is cut off instead of the arrow vanishing
     always @* begin
         m_act = 1'b0; m_dir = 2'd0; m_rx = 10'd0; m_ry = 10'd0;
         for (int i = NS - 1; i >= 0; i--) begin      // slot 0 drawn on top
@@ -163,26 +169,28 @@ module sprite_renderer(
         end
     end
 
-    // ---------------- Stationary outline row (unchanged) ----------------
-    wire sy_in = (y >= SY) && (y < SY + H);
-    wire [3:0] sin;
+    // ---------------- Stationary outline row ----------------
+    logic sy_in = (y >= SY) && (y < SY + H);
+    logic [3:0] sin;
     assign sin[0] = sy_in && (x >= CX0) && (x < CX0 + W);
     assign sin[1] = sy_in && (x >= CX1) && (x < CX1 + W);
     assign sin[2] = sy_in && (x >= CX2) && (x < CX2 + W);
     assign sin[3] = sy_in && (x >= CX3) && (x < CX3 + W);
 
-        // synchronize the buttons, then update once per frame
+    // synchronize the buttons, then update once per frame
     logic [3:0] btn_meta = 4'b0000, btn_sync = 4'b0000, btn_held = 4'b0000;
 
+    // 2 flip-flops to reduce metastability of button pushing
     always @(posedge clk) begin
         btn_meta <= btn;
         btn_sync <= btn_meta;
         if (frame_tick) btn_held <= btn_sync;
     end
 
-    wire s_lit = |(sin & btn_held);    // pixel is in a pressed column's target
+    logic s_lit = |(sin & btn_held);    // pixel is in a pressed column's target
     logic s_lit1, s_lit2, s_lit_d;
 
+    // Target pixel: which column it is in and its position in the box
     logic       s_act;
     logic [1:0] s_dir;
     logic [9:0] s_rx, s_ry;
@@ -196,6 +204,8 @@ module sprite_renderer(
     end
 
     // ---------------- Rotation ----------------
+    // Turns a position (rx, ry) inside the box and an orientation code into
+    // a read address in the single stored image
     function automatic [13:0] rot_addr(input [1:0] dir, input [9:0] rx, input [9:0] ry);
         logic [6:0] sx, sy;
         begin
@@ -210,19 +220,20 @@ module sprite_renderer(
     endfunction
 
     // ---------------- Pipeline ----------------
-    logic       s_act1, m_act1, va1;
+    logic s_act1, m_act1, va1;
     logic [1:0] s_dir1, m_dir1;
     logic [9:0] s_rx1, s_ry1, m_rx1, m_ry1;
 
     logic [13:0] addrS, addrM;
-    logic        s_act2, m_act2, va2;
+    logic s_act2, m_act2, va2;
     logic [1:0]  m_dir2;
 
     logic [1:0] codeS, codeM;
-    logic       s_act_d, m_act_d, video_active_d;
+    logic s_act_d, m_act_d, video_active_d;
     logic [1:0] m_dir_d;
 
     always @(posedge clk) begin
+    // Register hit test results
         s_lit1  <= s_lit;
         s_lit2  <= s_lit1;
         s_lit_d <= s_lit2;
@@ -230,10 +241,13 @@ module sprite_renderer(
         m_act1 <= m_act;  m_dir1 <= m_dir;  m_rx1 <= m_rx;  m_ry1 <= m_ry;
         va1    <= video_active;
 
+
+    // Compute memory addresses
         addrS  <= rot_addr(s_dir1, s_rx1, s_ry1);
         addrM  <= rot_addr(m_dir1, m_rx1, m_ry1);
         s_act2 <= s_act1;  m_act2 <= m_act1;  m_dir2 <= m_dir1;  va2 <= va1;
-
+    
+    // Block RAM read
         codeS   <= memS[addrS];
         codeM   <= memM[addrM];
         s_act_d <= s_act2;  m_act_d <= m_act2;  m_dir_d <= m_dir2;
@@ -255,8 +269,12 @@ module sprite_renderer(
 
     
     // ---------------- Output mux ----------------
-    wire [5:0] fillc = (m_dir_d == 2'd0 || m_dir_d == 2'd1) ? BLUE : RED;
+    // UP/DOWN are blue, LEFT/RIGHT are red
+    logic [5:0] fillc = (m_dir_d == 2'd0 || m_dir_d == 2'd1) ? BLUE : RED;
  
+    // Priority mux, highest first: blanking, score, lit target outline,
+    // moving arrow outline, moving arrow fill, idle target outline, background
+    // A moving arrow covers an idle target; a pressed target stays on top
     logic [5:0] rgb;
     always @* begin
         if (!video_active_d)                     rgb = 6'b000000;
