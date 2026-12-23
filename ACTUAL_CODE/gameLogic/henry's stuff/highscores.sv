@@ -16,6 +16,7 @@ module highscores (
   always_ff @(posedge clk)
     // if game over, look at score and compare to high scores
     if (save) begin
+      // if the highe
       if (new_score > hs0) begin
         hs2 <= hs1;
         hs1 <= hs0;
